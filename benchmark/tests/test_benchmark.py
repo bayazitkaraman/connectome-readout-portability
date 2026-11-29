@@ -1,3 +1,4 @@
+import csv
 from pathlib import Path
 import subprocess
 import sys
@@ -6,7 +7,7 @@ import unittest
 
 import numpy as np
 import run_feasibility as pilot
-from benchmark.analysis import Evaluation, load_data, make_map, simulate, state_comparison, transfer_indices
+from benchmark.analysis import LOSS_COMPONENTS, Evaluation, load_data, make_map, simulate, state_comparison, transfer_indices
 from benchmark.example import create
 from benchmark.metrics import bin_curve, identify, reliability, wiring_similarity
 
@@ -26,9 +27,11 @@ class BenchmarkTest(unittest.TestCase):
             row = state_comparison(xs,target,y,scan,0,calibrated)
             self.assertTrue(np.isfinite(row["aligned_r2"]))
             self.assertAlmostEqual(row["source_r2"] - row["repeat_r2"], row["spatial_loss"] + row["error_cross_term"])
+            self.assertAlmostEqual(sum(row[key] for key in LOSS_COMPONENTS), row["repeat_loss"])
             if target is xs:
                 self.assertEqual(row["displacement_pct"], 0.)
                 self.assertEqual(row["isotropic_r2"],row["repeat_r2"])
+                self.assertTrue(all(row[key] == 0. for key in LOSS_COMPONENTS))
             # Enumerate independent signs for whole displacement vectors: averaging
             # both signs cancels the residual cross term, retaining spatial structure.
             scores = []
@@ -36,6 +39,22 @@ class BenchmarkTest(unittest.TestCase):
                 residual = (xs + sign*(target-xs)) @ weights[0,:-1] + weights[0,-1] - y
                 scores.append((1 - (residual**2).mean(axis=0)/y.var(axis=0)).mean())
             self.assertAlmostEqual(np.mean(scores),row["spatial_noise_r2"])
+
+    def test_four_loss_components_with_known_signed_changes(self):
+        from types import SimpleNamespace
+        y = np.array([-1., 1., -1., 1.])[:, None]
+        source = np.zeros((4, 2))
+        target = np.column_stack((3 * y + 2, -y))
+        scan = SimpleNamespace(weights=np.array([[[1.], [2.], [0.]]]), train_rms=1.,
+                               train_mean=np.zeros(2), train_sd=np.ones(2), train_varied=np.ones(2, bool))
+        row = state_comparison(source, target, y, scan, 0, target)
+        # Parcel powers are 13 and 1, their cross moment is -3, and the
+        # induced prediction change is y + 2 while the source residual is -y.
+        self.assertEqual([row[key] for key in LOSS_COMPONENTS], [35., -18., -12., -2.])
+        self.assertEqual(row["regional_loss"], 17.)
+        self.assertEqual(row["regional_r2"], -17.)
+        self.assertEqual(row["repeat_loss"], 3.)
+        self.assertEqual(sum(row[key] for key in LOSS_COMPONENTS), row["source_r2"] - row["repeat_r2"])
 
     def test_qr_matches_explicit_r2_and_source_stream(self):
         from types import SimpleNamespace
@@ -121,7 +140,14 @@ class BenchmarkTest(unittest.TestCase):
                 self.assertTrue(np.isfinite(f["transfer_tuned_r2"]).all())
                 self.assertEqual(set(np.unique(f["transfer_tuned_penalties"])).difference([.001,10]),set())
             self.assertTrue((root/"result/matrix_seed43_visit1_to_0.npz").exists())
-            self.assertEqual(len((root/"result/state_pairs.csv").read_text().splitlines()), 21)
+            for filename, expected_rows in (("state_pairs.csv", 20), ("state_summary.csv", 4)):
+                with (root/"result"/filename).open(newline="") as handle:
+                    rows = list(csv.DictReader(handle))
+                self.assertEqual(len(rows), expected_rows)
+                for row in rows:
+                    total = float(row["repeat_loss"])
+                    np.testing.assert_allclose(sum(float(row[k]) for k in LOSS_COMPONENTS), total, atol=1e-10)
+                    np.testing.assert_allclose(float(row["source_r2"])-float(row["repeat_r2"]), total, atol=1e-10)
             self.assertNotEqual(subprocess.run(cmd,capture_output=True).returncode,0)
 
 

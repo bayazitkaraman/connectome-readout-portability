@@ -42,6 +42,7 @@ The default configuration drives eight parcels and requires at least nine. For t
 | `source_r2` | How accurately the frozen decoder recalled the simulated input on its training graph, using fresh test signals. |
 | `repeat_r2` | How accurately those same weights recalled the same input on the follow-up graph. |
 | `isotropic_r2` | Expected recall on the first graph under noise matched to the size of the change in states. |
+| `regional_r2` | Expected recall when each parcel receives independent noise with variance equal to that parcel’s mean squared displacement. |
 | `noise_minus_repeat` | Expected noise R² minus measured repeat R². A positive value means the noise control overestimated portability. The paired participant-bootstrap bounds are `noise_minus_repeat_lo` and `noise_minus_repeat_hi`. |
 
 Open `state_pairs.csv` for each participant’s scores and chosen penalty. For example, in the five-person synthetic run below, expected recall under noise was 0.3083 and measured repeat recall was 0.2908 on the first-to-repeat comparison. The overestimate was **0.0175 R²**, with a 95% interval of 0.0044 to 0.0287. Your cohort will have its own values. A standard run evaluates one input map; the paper's headline averages ten maps within each participant. [Paper estimates](../results/headline-robustness/map_portability.csv)
@@ -57,6 +58,20 @@ python -m unittest discover -s benchmark/tests -v
 ```
 
 The synthetic fixture contains five fictional participants, two visits and sixteen parcels. Replace `demo.npz` with your own data to apply the same analysis. Outputs are written to a new directory after the run succeeds.
+
+## Read the four contributions to recall loss
+
+The following columns in `state_pairs.csv` sum to each participant’s `repeat_loss`, measured as `source_r2 - repeat_r2` with the weights, intercept and test input fixed. The same columns in `state_summary.csv` are the cohort means. Each term is divided by the test-label variance for that output before averaging across outputs. All four terms describe the observed scan pair.
+
+| Signed contribution in R² units | What it measures | Synthetic example, first → repeat |
+| --- | --- | ---: |
+| `isotropic_loss` | Expected loss from independent noise with equal variance in every readout region, matched to the overall state displacement. | 0.04584 |
+| `regional_minus_isotropic` | Change in expected loss when each region receives its own measured disturbance power. | −0.00118 |
+| `spatial_minus_regional` | Further change from the measured cross-region second moments, including terms due to shifts in regional means. | 0.01035 |
+| `error_cross_term` | Contribution from the relationship between the change in prediction and the source prediction error (prediction minus label). | 0.00828 |
+| **Measured `repeat_loss`** | **Difference between the held-out source and repeat scores.** | **0.06329** |
+
+In this example the source scored 0.35410 and the repeat 0.29081. Regional matching slightly reduced the expected loss. Joint changes across regions and their alignment with the source errors increased it. The sign of each increment depends on the observed states and the decoder. In algebraic terms, `regional_loss` is the sum of the first two rows and `spatial_loss` the sum of the first three. The `_lo` and `_hi` columns give paired 95% participant-bootstrap intervals for the four contributions and total loss in each direction. Repeating these commands with your own matrices gives the same quantities for your cohort.
 
 ## Input
 
@@ -88,9 +103,9 @@ For each participant and visit direction, the readout is fitted on the source, a
 relative penalty is chosen on paired validation signals from the remaining participants.
 The same fresh input drives both graphs. The tool reports source and repeat R², the
 RMS state change as a percentage of source training fluctuation, the expected score under
-independent isotropic noise of equal size, and the expected score under zero-mean noise
-whose spatial covariance equals the displacement’s uncentered second moment. The latter
-two are analytical expectations conditional on the observed scan pair. A separate alignment
+independent isotropic noise of equal size, and the expected scores under zero-mean noise
+matched to each region’s displacement power or to the full uncentered spatial second moment.
+These are analytical expectations conditional on the observed scan pair. A separate alignment
 uses `--alignment-steps` unlabeled target observations (default 2,352, stream role 219).
 Each comparison uses all requested output lags, or the single product output. Supply one
 value with `--penalties` to evaluate a fixed operating point.
@@ -104,8 +119,8 @@ value with `--penalties` to evaluate a fixed operating point.
 | `summary.csv` | Participant means of the main comparisons, including identification rates. Participants are the units of averaging. |
 | `similarity_curve.csv` | Descriptive mean R² and fractions reaching R² of 0.10 and 0.50 in each anatomical-similarity bin, separately for own and stranger. Includes counts of pairs and distinct targets. Intervals include their lower endpoint, and the last bin includes 1. |
 | `run.json` | Input checksum, settings, random seeds, parcel maps, task targets and package versions. |
-| `state_pairs.csv` | With `--state-comparisons`, matched-input displacement and R² comparisons for each own repeat, including the projected spatial loss and residual cross term. Their sum is the measured source-to-repeat loss. |
-| `state_summary.csv` | Participant means for each seed and visit direction. Paired 95% percentile bootstrap intervals for noise minus repeat and aligned minus repeat use 10,000 participant draws at the selected penalties. |
+| `state_pairs.csv` | With `--state-comparisons`, displacement, matched-input R² comparisons and four signed contributions to recall loss for each own repeat. |
+| `state_summary.csv` | Participant means for each seed and visit direction. Paired 95% percentile intervals for the four contributions, total loss, noise minus repeat and aligned minus repeat use 10,000 participant draws at the selected penalties. |
 
 For transfer tuning, the diagonal uses all remaining identities for tuning. The paired own-minus-other column in `targets.csv` gives the personal readout each stranger’s matched penalty before taking the difference. `source_local_r2`, `source_r2` and `frozen_wiring_drop` use the target’s held-out input on the source network, keeping stimulation identical when a fitted readout is tested on both wirings. A seed is an analysis setting. Pooling its output rows as additional participants would inflate precision.
 

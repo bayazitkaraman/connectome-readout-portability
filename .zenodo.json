@@ -1,6 +1,6 @@
 {
   "title": "Readout transfer across repeat structural connectomes",
-  "description": "Benchmark and derived study results for transferring frozen readouts of simulated signals across repeat measurements of structural connectomes. See CITATION.cff and README.md. Original software is distributed under MIT. Original derived tables and figures are distributed under CC BY 4.0. Third-party software and study inputs retain their source terms.",
+  "description": "Benchmark software and derived results for evaluating frozen readouts across repeat structural connectomes. Version 0.4.0 reports four signed contributions to recall loss, compares individual recall estimates with a held-out cohort mean, measures rank agreement, and tests regularized covariance alignment against parcel rescaling across ten input maps. Original software is distributed under MIT and original derived tables and figures under CC BY 4.0. Third-party software and study inputs retain their source terms.",
   "upload_type": "software",
   "creators": [
     {
@@ -9,7 +9,7 @@
       "orcid": "0000-0001-5175-5671"
     }
   ],
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "mit",
   "keywords": ["structural connectomes", "reservoir computing", "repeat scans", "decoder transfer"]
 }

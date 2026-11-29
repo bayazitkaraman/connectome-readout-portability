@@ -122,9 +122,18 @@ def noise_figure(results):
     return fig
 
 
-def alignment_figure(results):
-    frame = pd.read_csv(results / "alignment-ten-maps/participant_map.csv")
-    selected = pd.read_csv(results / "alignment-ten-maps/summary.csv")
+def alignment_figure(results, *, coral=False):
+    folder = "coral-ten-maps" if coral else "alignment-ten-maps"
+    frame = pd.read_csv(results / folder / "participant_map.csv")
+    selected = pd.read_csv(results / folder / "summary.csv")
+    if coral:
+        frame = frame.loc[frame.shrinkage.eq(0.01)]
+        selected = selected.loc[selected.shrinkage.eq(0.01)]
+        reference, method, difference = "parcel_r2", "coral_r2", "coral_minus_parcel"
+        x_label, y_label, gain_label = "Parcel-aligned repeat R²", "CORAL repeat R²", "CORAL minus parcel R²"
+    else:
+        reference, method, difference = "untouched_r2", "aligned_r2", "delta_r2"
+        x_label, y_label, gain_label = "Frozen repeat R²", "Aligned repeat R²", "Aligned minus frozen R²"
     fig = plt.figure(figsize=(7.05, 5.6))
     a = fig.add_axes([.123, .625, .832, .245])
     b = fig.add_axes([.105, .119, .349, .326])
@@ -135,47 +144,53 @@ def alignment_figure(results):
     pooled_position = len(keys) + .7
     a.axvspan(pooled_position - .55, pooled_position + .55, color="#edf1f3", zorder=0)
     a.axhline(0, color=INK, lw=.85)
-    people = frame.groupby(["cohort", "target_id"], as_index=False)[["untouched_r2", "aligned_r2"]].mean()
+    people = frame.groupby(["cohort", "target_id"], as_index=False)[[reference, method]].mean()
     for cohort, style in COHORTS.items():
         rows = selected.loc[selected.cohort.eq(cohort)].set_index("setting")
         order = [f"map_{k}" for k in keys] + ["ten_maps"]
         plotted = rows.loc[order]
         xy = np.r_[np.arange(len(keys)), pooled_position] + (-.11 if cohort == "nki" else .11)
-        intervals(a, xy, plotted.delta_r2, plotted.delta_r2_low, plotted.delta_r2_high, style)
+        intervals(a, xy, plotted[difference], plotted[difference + "_low"], plotted[difference + "_high"], style)
         block = people.loc[people.cohort.eq(cohort)]
-        np.testing.assert_allclose((block.aligned_r2 - block.untouched_r2).mean(),
-                                   rows.loc["ten_maps", "delta_r2"], atol=1e-12)
+        np.testing.assert_allclose((block[method] - block[reference]).mean(),
+                                   rows.loc["ten_maps", difference], atol=1e-12)
     a.set_xticks([*range(len(keys)), pooled_position], [*[str(k) for k in keys], "Ten-map\nmean"])
     a.set_xlim(-.55, pooled_position + .65)
     a.grid(axis="y", color=GRID, lw=.5)
-    a.set_ylabel("Aligned minus frozen R²")
+    a.set_ylabel(gain_label)
     a.set_xlabel("Input map (10 = original)")
     # Common scales allow both cohorts to be read against the same identity line.
-    limits = np.array([people[["untouched_r2","aligned_r2"]].min().min(),
-                       people[["untouched_r2","aligned_r2"]].max().max()])
+    limits = np.array([people[[reference, method]].min().min(),
+                       people[[reference, method]].max().max()])
     margin = .07 * (limits[1] - limits[0])
     limits += [-margin, margin]
     for ax, letter, (cohort, (name, color, marker, n)) in zip([b, c], "bc", COHORTS.items()):
         panel(ax, letter, f"{name} participants")
         rows = people.loc[people.cohort.eq(cohort)]
         assert len(rows) == n
-        ax.scatter(rows.untouched_r2, rows.aligned_r2, c=color, marker=marker, s=25,
+        ax.scatter(rows[reference], rows[method], c=color, marker=marker, s=25,
                    edgecolors="white", linewidth=.4, zorder=3, alpha=.85)
         ax.plot(limits, limits, lw=.9, ls=(0,(3.5,2.5)), color=INK)
         ax.set_xlim(limits)
         ax.set_ylim(limits)
         ax.set_aspect("equal")
-        number_labels(ax, "Frozen repeat R²", "Aligned repeat R²")
+        number_labels(ax, x_label, y_label)
     return fig
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=STUDY / "results")
-    parser.add_argument("--out", type=Path, default=STUDY / "output/jnm-resubmission/Figure-assets")
-    parser.add_argument("--figure", choices=["noise", "alignment", "both"], default="both")
+    parser.add_argument("--out", type=Path, default=STUDY / "results/jnm-figures")
+    parser.add_argument("--figure", choices=["noise", "alignment", "both", "coral"], default="both")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.figure == "coral":
+        fig = alignment_figure(args.results, coral=True)
+        fig.savefig(args.out / "coral_alignment.pdf")
+        fig.savefig(args.out / "coral_alignment.png", dpi=600)
+        plt.close(fig)
+        return
     for key, filename, build in [("noise", "noise_decomposition", noise_figure),
                                  ("alignment", "alignment_maps", alignment_figure)]:
         if args.figure in ("both", key):

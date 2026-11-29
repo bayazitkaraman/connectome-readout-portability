@@ -1,0 +1,21 @@
+{
+  "primary_shrinkage": 0.01,
+  "sensitivity_shrinkage": [
+    0.001,
+    0.1
+  ],
+  "unique_pairs": 820,
+  "n_maps": 10,
+  "source_training_rows": 2352,
+  "unlabeled_target_rows": 2352,
+  "calibration_role": 219,
+  "test_streams": 4,
+  "rows_per_test_stream": 512,
+  "bootstrap_seed": 20261120,
+  "bootstrap_draws": 10000,
+  "max_abs_difference_from_parcel_archive": {
+    "source_r2": 1.0824674490095276e-15,
+    "untouched_r2": 4.1522341120980855e-14,
+    "parcel_r2": 1.7208456881689926e-15
+  }
+}

@@ -1,10 +1,12 @@
-# Testing decoder transfer across repeat structural connectomes with size-matched state noise
+# Measuring decoder transfer across repeat structural connectomes
 
-Can noise added to a simulated brain network predict how well a trained decoder will work when the same person is scanned again? This benchmark drives a person's first and repeat structural connectomes with the same simulated input. A linear decoder trained on the first graph recovers past inputs from the regional states. Its weights stay fixed when it is tested on the repeat graph and when its expected recall is calculated under matched noise on the first graph.
+This benchmark measures how much recall a linear decoder loses when the structural connectome used in a simulation is replaced by a repeat measurement. Both networks receive the same input and the decoder keeps its fitted weights. Four contributions account for the change in held-out R² for each scan pair. They quantify overall disturbance power, differences in power across regions, cross-region second moments and the interaction with the decoder's source prediction errors. The first term uses size-matched isotropic noise as the reference.
 
 The reservoir dynamics come from conn2res. This benchmark adds the repeat-scan experiment, including participant-held-out penalty selection, a matched-noise control and paired estimates of the loss in recall. [conn2res paper](https://doi.org/10.1038/s41467-024-44900-4) · [Bundled simulator and upstream version](vendor/README.md)
 
-[Study release v0.3.0](https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.3.0) · [Run the synthetic example](#run-the-synthetic-example) · [Use your own repeat scans](benchmark/README.md#run-your-own-repeat-scan-data) · [Paper figures and tables](results/README.md) · [Reproduce the study](docs/REPRODUCIBILITY.md)
+**[Download release v0.4.0](https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.4.0)** for the toolbox, synthetic example and participant-level results from all 820 participant–map comparisons.
+
+[Run the synthetic example](#run-the-synthetic-example) · [Use your own repeat scans](benchmark/README.md#run-your-own-repeat-scan-data) · [Paper figures and tables](results/README.md) · [Reproduce the study](docs/REPRODUCIBILITY.md)
 
 ## What the repeat scans showed
 
@@ -19,20 +21,22 @@ Recall is the mean held-out R² across ten input delays. For each participant an
 
 ![Figure 1. Isotropic noise overestimates mean repeat-scan recall on all ten maps in both cohorts. The other panels show state displacement and compare expected and measured recall on the original map at two ridge penalties.](results/portability-path/Figure_1.png)
 
-### Predicting individual recall and improving transfer
+### Individual recall and unlabeled alignment
 
 | Outcome across ten input maps | NKI (25 people) | Beijing (57 people) |
 | --- | --- | --- |
 | Mean absolute error in expected repeat R², isotropic → regionally matched noise | 0.1042 → 0.0815 | 0.0669 → 0.0465 |
 | Paired reduction in absolute error (95% interval) | 0.0228 (0.0175 to 0.0287) | 0.0204 (0.0155 to 0.0260) |
 | Participants whose mean absolute error decreased | 25/25 | 55/57 |
-| Mean repeat R², frozen readout before → after unlabeled alignment | 0.0821 → 0.0968 | 0.1266 → 0.1691 |
+| Mean repeat R², frozen readout before → after unlabeled parcel alignment | 0.0821 → 0.0968 | 0.1266 → 0.1691 |
 | Paired gain in recall (95% interval) | 0.0147 (0.0090 to 0.0205) | 0.0425 (0.0339 to 0.0524) |
 | Participants whose mean recall improved | 21/25 | 57/57 |
 
 For the error comparison, we took the absolute difference between expected and measured repeat R² for each person and map, then averaged over maps within each person. Both noise controls used the state change measured on the repeat. [Participant and map results](results/jnm-errors/README.md) · [Figure 2](results/jnm-figures/noise_decomposition.pdf)
 
-For alignment, 2,352 unlabeled repeat states supplied each parcel’s mean and standard deviation. The same frozen weights scored separate test inputs before and after alignment. The cohort mean gain was positive on nine of ten NKI maps and all ten Beijing maps. The intervals for both comparisons use 10,000 paired participant resamples. [Alignment results](results/alignment-ten-maps/README.md) · [Figure 4](results/jnm-figures/alignment_maps.pdf) · [Reproduction commands](docs/REPRODUCIBILITY.md#reproduce-the-ten-map-comparisons)
+The mean repeat score of the other participants, evaluated on the same map at the held-out person's ridge penalty, gave mean absolute errors of 0.0545 in NKI and 0.0532 in Beijing. The full spatial control gave errors of 0.0615 and 0.0289, with mean within-map Spearman correlations of 0.75 and 0.73. The paired difference in absolute error between the cohort mean and the full spatial control was −0.0070 R² in NKI (95% interval −0.0183 to 0.0067) and 0.0243 in Beijing (0.0131 to 0.0385). The noise controls use the measured state change for the evaluated pair. [Individual estimates and intervals](results/individual-score-comparators/README.md)
+
+For alignment, 2,352 unlabeled repeat states supplied calibration data. Matching parcel means and standard deviations increased mean recall on nine of ten NKI maps and all ten Beijing maps. At 1% covariance shrinkage, the target-to-source CORAL comparison reached mean repeat R² of 0.0813 in NKI and 0.1592 in Beijing, compared with 0.0968 and 0.1691 after parcel alignment. Parcel alignment exceeded CORAL by 0.0155 R² in NKI (95% paired interval 0.0101 to 0.0209) and 0.0099 in Beijing (0.0073 to 0.0125). Both methods used the same calibration states and the same frozen readout on separate held-out inputs. [Parcel alignment](results/alignment-ten-maps/README.md) · [Covariance alignment](results/coral-ten-maps/README.md) · [Figure 4](results/jnm-figures/coral_alignment.pdf)
 
 ### Sensitivity checks
 
@@ -50,7 +54,7 @@ python -m benchmark.example demo.npz
 python -m benchmark demo.npz demo-results --penalties 0.01 1 10 --state-comparisons
 ```
 
-Open `demo-results/state_summary.csv` for the cohort comparison and `demo-results/state_pairs.csv` for each participant’s source, noise and repeat scores.
+Open `demo-results/state_summary.csv` for cohort estimates and paired intervals. In `demo-results/state_pairs.csv`, the four signed contributions add to the difference between source and repeat R² for each participant. [Read the four contributions](benchmark/README.md#read-the-four-contributions-to-recall-loss)
 
 ## Use your own repeat scans
 
@@ -65,6 +69,6 @@ If your lab has one labeled connectivity matrix per person per visit, list the C
 
 ## Citation and licenses
 
-Bayazit Karaman, *Readout transfer across repeat structural connectomes*, benchmark version 0.3.0. Please also cite the datasets you use. [Software release](https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.3.0) · [Software citation](CITATION.cff) · [Data and software sources](benchmark/SOURCES.md)
+Bayazit Karaman, *Readout transfer across repeat structural connectomes*, version 0.4.0. Please also cite the datasets you use. [Software release v0.4.0](https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.4.0) · [Software citation](CITATION.cff) · [Data and software sources](benchmark/SOURCES.md)
 
 Original code and documentation are licensed under MIT. Original derived tables and figures are licensed under CC BY 4.0. The bundled conn2res code retains its BSD 3-Clause license. [MIT](LICENSE) · [CC BY 4.0](LICENSE-data.txt) · [conn2res license](vendor/LICENSE)

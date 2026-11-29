@@ -13,6 +13,7 @@ from threadpoolctl import threadpool_limits
 from .metrics import TIE_ATOL, bin_curve, identify, reliability, wiring_similarity
 
 DEFAULT_GRID = np.logspace(-14, 4, 19)
+LOSS_COMPONENTS = ("isotropic_loss", "regional_minus_isotropic", "spatial_minus_regional", "error_cross_term")
 
 
 def ids(values, n, field):
@@ -259,12 +260,16 @@ def state_comparison(xs, xt, y, scan, alpha_index, calibration):
     intercept = scan.weights[alpha_index, -1]
     variance = y.var(axis=0)
     delta = xt - xs
-    delta_power = np.mean(delta**2)
+    squared_delta = np.square(delta)
+    delta_power = np.mean(squared_delta)
     source_error = xs @ slopes + intercept - y
     prediction_change = delta @ slopes
     source = 1 - np.mean(source_error**2, axis=0) / variance
     target = 1 - np.mean((xt @ slopes + intercept - y)**2, axis=0) / variance
     isotropic_loss = delta_power * np.sum(slopes**2, axis=0) / variance
+    # Regional matching preserves each parcel's uncentered displacement power.
+    # The two differences below separate marginal power from cross-parcel terms.
+    regional_loss = (squared_delta.mean(axis=0) @ (slopes**2)) / variance
     spatial_loss = np.mean(prediction_change**2, axis=0) / variance
     cross = 2 * np.mean(source_error * prediction_change, axis=0) / variance
     varied = scan.train_varied & (np.ptp(calibration, axis=0) > 0)
@@ -278,7 +283,11 @@ def state_comparison(xs, xt, y, scan, alpha_index, calibration):
                 aligned_r2=aligned_score.mean(), isotropic_loss=isotropic_loss.mean(),
                 spatial_loss=spatial_loss.mean(), error_cross_term=cross.mean(),
                 noise_minus_repeat=(source-isotropic_loss-target).mean(),
-                aligned_minus_repeat=(aligned_score-target).mean())
+                aligned_minus_repeat=(aligned_score-target).mean(),
+                regional_r2=(source-regional_loss).mean(), regional_loss=regional_loss.mean(),
+                regional_minus_isotropic=(regional_loss-isotropic_loss).mean(),
+                spatial_minus_regional=(spatial_loss-regional_loss).mean(),
+                repeat_loss=(source-target).mean())
 
 
 def compare_own_states(subjects, nets, fitted, losses, mapping, cfg, seed, sv, tv, info, tables):
@@ -296,7 +305,7 @@ def compare_own_states(subjects, nets, fitted, losses, mapping, cfg, seed, sv, t
     summary = {key:np.mean([row[key] for row in rows]) for key in rows[0]}
     # Resample participants within each direction and seed. The fitted penalties stay fixed.
     sample = get_rng(seed, 247, sv, tv).integers(len(rows), size=(10000,len(rows)))
-    for key in ("noise_minus_repeat", "aligned_minus_repeat"):
+    for key in ("noise_minus_repeat", "aligned_minus_repeat", *LOSS_COMPONENTS, "repeat_loss"):
         means = np.asarray([row[key] for row in rows])[sample].mean(axis=1)
         summary[key+"_lo"], summary[key+"_hi"] = np.quantile(means,[.025,.975])
     tables["state_summary"].append(dict(**info, n_people=len(rows), **summary))

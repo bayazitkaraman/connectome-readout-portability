@@ -381,14 +381,26 @@
     "largest_absolute_summary_difference": 1.3642420526593924e-12,
     "identical_manuscript_pngs": 4,
     "regional_noise_participant_map_pairs": 820,
-    "regional_noise_cohorts": ["NKI", "Beijing"],
-    "additional_checks": ["NKI visit-label exclusion", "Beijing one-map Schaefer-200 repeat"],
+    "regional_noise_cohorts": [
+      "NKI",
+      "Beijing"
+    ],
+    "additional_checks": [
+      "NKI visit-label exclusion",
+      "Beijing one-map Schaefer-200 repeat"
+    ],
     "fresh_install": {
       "environment": "Python 3.10.19 virtual environment with the published study requirements installed from PyPI.",
       "unit_tests_passed": 4,
       "synthetic_demo_passed": true,
-      "forward_other_person_pairs": {"nki": 600, "bnu1": 3192},
-      "max_absolute_donor_r2_difference": {"nki": 3.1086244689504383e-15, "bnu1": 4.1744385725905886e-14}
+      "forward_other_person_pairs": {
+        "nki": 600,
+        "bnu1": 3192
+      },
+      "max_absolute_donor_r2_difference": {
+        "nki": 3.1086244689504383e-15,
+        "bnu1": 4.1744385725905886e-14
+      }
     }
   },
   "revision_v021": {
@@ -405,15 +417,56 @@
     "validation_date": "2026-11-29",
     "python": "3.10.19",
     "replayed_inputs": "Existing local native NKI and Beijing structural matrices, archived input maps, source and repeat scores, penalties and regional-noise tables.",
-    "participants": {"nki": 25, "bnu1": 57},
+    "participants": {
+      "nki": 25,
+      "bnu1": 57
+    },
     "participant_map_pairs": 820,
     "byte_identical_csvs": [
-      "results/alignment-ten-maps/participant_map.csv", "results/alignment-ten-maps/participant_mean.csv",
-      "results/alignment-ten-maps/summary.csv", "results/jnm-errors/participant_map.csv",
-      "results/jnm-errors/participants.csv", "results/jnm-errors/summary.csv"
+      "results/alignment-ten-maps/participant_map.csv",
+      "results/alignment-ten-maps/participant_mean.csv",
+      "results/alignment-ten-maps/summary.csv",
+      "results/jnm-errors/participant_map.csv",
+      "results/jnm-errors/participants.csv",
+      "results/jnm-errors/summary.csv"
     ],
-    "byte_identical_figure_pngs": ["results/jnm-figures/noise_decomposition.png", "results/jnm-figures/alignment_maps.png"],
+    "byte_identical_figure_pngs": [
+      "results/jnm-figures/noise_decomposition.png",
+      "results/jnm-figures/alignment_maps.png"
+    ],
     "byte_identical_alignment_checks": "results/alignment-ten-maps/validation.json",
     "benchmark_unit_tests_passed": 7
+  },
+  "revision_v040": {
+    "version": "0.4.0",
+    "validation_date": "2026-11-29",
+    "previous_release_version": "0.3.0",
+    "previous_release_commit": "c70d00b32d7e245850d968a10e943f1f5d1dd056",
+    "interpreter": "Python 3.10.19",
+    "benchmark_unit_tests_passed": 8,
+    "generic_decomposition": {
+      "both_directions_same_person": 164,
+      "independent_forward_comparisons": 82,
+      "max_sum_error_r2": 1.5e-15,
+      "max_forward_component_difference_r2": 3.9e-15
+    },
+    "individual_score_comparison": {
+      "participant_map_rows": 820,
+      "participants": 82,
+      "summary_rows": 88,
+      "additional_same_penalty_scores_from_native_matrices": 2,
+      "archived_score_replay_matches_all_four_csvs_byte_for_byte": true
+    },
+    "covariance_alignment": {
+      "participant_map_pairs": 820,
+      "shrinkage_settings": [
+        0.01,
+        0.001,
+        0.1
+      ],
+      "primary_and_sensitivity_rows": 2460,
+      "checks": "results/coral-ten-maps/validation.json"
+    },
+    "scope": "The extension experiments used verified local matrices and archived tables. Input download and replay checks for the earlier versions are documented above."
   }
 }

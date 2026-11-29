@@ -133,28 +133,35 @@ def replay_extensions(out):
             "--half", "odd", "--state-comparisons")
     execute(out, "-m", "benchmark", "data/replication_candidates/corr/bnu1_dkt_retest.npz",
             "results/cli-state-beijing", "--state-comparisons")
-    execute(out, "scripts/verify_cli_state_comparisons.py")
     execute(out, "scripts/summarize_map_portability.py")
     for script in ("plot_manuscript_figure", "regional_noise", "nki_visit_sensitivity", "schaefer200_repeat"):
         execute(out, f"scripts/{script}.py")
-    for script in ("alignment_ten_maps", "jnm_error_analysis"):
+    execute(out, "scripts/verify_cli_state_comparisons.py", "--regional")
+    for script in ("alignment_ten_maps", "jnm_error_analysis", "individual_score_comparators", "coral_ten_maps"):
         execute(out, f"scripts/{script}.py")
     execute(out, "scripts/plot_jnm_portability.py", "--out", "results/jnm-figures")
+    execute(out, "scripts/plot_jnm_portability.py", "--out", "results/jnm-figures", "--figure", "coral")
 
 
 def verify_ten_maps(out):
-    """Check all six new tables, including identifiers, absolute errors and paired intervals."""
+    """Check participant, map and cohort results against all archived ten-map analyses."""
     import pandas as pd
 
     differences = {}
-    for subdir, people in (("alignment-ten-maps", "participant_mean"), ("jnm-errors", "participants")):
-        for table in ("participant_map", people, "summary"):
+    tables = {
+        "alignment-ten-maps": ("participant_map", "participant_mean", "summary"),
+        "jnm-errors": ("participant_map", "participants", "summary"),
+        "individual-score-comparators": ("participant_map", "participants", "summary", "additional_donor_scores"),
+        "coral-ten-maps": ("participant_map", "participant_mean", "summary"),
+    }
+    for subdir, names in tables.items():
+        for table in names:
             relative = f"results/{subdir}/{table}.csv"
             expected = pd.read_csv(ROOT / relative, dtype={"target_id": str})
             actual = pd.read_csv(out / relative, dtype={"target_id": str})
             pd.testing.assert_frame_equal(expected, actual, check_exact=False, rtol=2e-8, atol=2e-8)
             columns = expected.select_dtypes(include="number").columns
-            differences[relative] = (actual[columns] - expected[columns]).abs().max().to_dict()
+            differences[relative] = (actual[columns] - expected[columns]).abs().max().dropna().to_dict()
     return differences
 
 

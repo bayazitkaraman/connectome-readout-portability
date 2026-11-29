@@ -29,18 +29,26 @@ Both routes check the graph inputs, fit and score the readouts, and write output
 
 ## Reproduce the ten-map comparisons
 
-The individual-error analysis uses the archived regional-noise and input-map score tables. From a working copy of v0.3.0, regenerate the error tables and both new main figures with
+Download [release v0.4.0](https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.4.0) and extract the supplementary code and data ZIP or the source archive. From its root directory, run the following commands to reproduce the individual-error and same-penalty cohort comparisons and to redraw Figures 2 and 4 from the archived scores.
 
 ```sh
 python scripts/jnm_error_analysis.py
+python scripts/individual_score_comparators.py --use-archived-scores
 python scripts/plot_jnm_portability.py --out results/jnm-figures
+python scripts/plot_jnm_portability.py --out results/jnm-figures --figure coral
 ```
 
-To recompute alignment from the native matrices, run `python scripts/alignment_ten_maps.py`, then rerun the plotting command. The alignment script uses `data/nki/nki_reference.npz` and `data/replication_candidates/corr/bnu1_dkt_retest.npz`, the original source and repeat scores, and the fitted penalties and map definitions in `results/headline-robustness/`. It checks all 820 participant-map source and frozen scores and all 82 original-map alignment comparisons. A completed v0.2.1 replay can also run these three commands after copying the three new scripts into its `scripts/` directory. [Alignment inputs and outputs](../results/alignment-ten-maps/README.md) · [Error definitions](../results/jnm-errors/README.md) · [Three study scripts](../scripts/README.md)
+When the prepared native matrices are available, the following commands reproduce parcel alignment, compare it with target-to-source CORAL and regenerate the additional same-penalty donor scores used by the cohort baseline. The matrix files are `data/nki/nki_reference.npz` and `data/replication_candidates/corr/bnu1_dkt_retest.npz`. The scripts use the original source and repeat scores, fitted penalties and archived maps and check all 820 participant–map identifiers. Run the CORAL plotting command again to redraw Figure 4. [Parcel alignment](../results/alignment-ten-maps/README.md) · [CORAL settings and checks](../results/coral-ten-maps/README.md) · [Baseline and rank definitions](../results/individual-score-comparators/README.md)
+
+```sh
+python scripts/alignment_ten_maps.py
+python scripts/coral_ten_maps.py
+python scripts/individual_score_comparators.py
+```
 
 ## Check the output
 
-A successful full run writes `replay/replay_verification.json`. It checks the 33 earlier tables plus all six ten-map alignment and individual-error tables, including participant identifiers, scores, counts and intervals. In the earlier replay, all 33 tables passed and the largest absolute difference across 125 checked columns was below 1.4 × 10⁻¹². The public-source input route was separately checked against the NKI source and all 342 Beijing edge lists at three atlas scales. The v0.3.0 extension was replayed using locally available matrices and the archived score tables. [Validation record](../benchmark/validation.json) · [Numerical results](../results/FINAL_RESULTS_SUMMARY.md)
+A successful full run writes `replay/replay_verification.json`. It checks the 33 earlier tables plus 13 tables for parcel alignment, individual errors, the cohort baseline and the CORAL comparison. The table comparisons check identifiers, counts, estimates and intervals. In the earlier replay, all 33 tables passed and the largest absolute difference across 125 checked columns was below 1.4 × 10⁻¹². The public-source input route was separately checked against the NKI source and 342 Beijing edge lists at three atlas scales. The subsequent analyses were run with verified local matrices and archived reference tables. [Validation record](../benchmark/validation.json) · [Numerical results](../results/FINAL_RESULTS_SUMMARY.md)
 
 For a separate test of the general-purpose command, use the prepared native matrices from the replay. The verification commands compare forward other-person transfer scores with the study archive.
 
@@ -52,6 +60,8 @@ python -m benchmark.verify_archive beijing-results bnu1
 ```
 
 The fresh-install check covered all 600 NKI and 3,192 Beijing forward other-person scores. Both source and target graphs received the same test inputs. The full replay also compares the state scores against the separate study implementation for the 82 forward same-person comparisons. [Benchmark output definitions](../benchmark/README.md) · [State comparison check](../scripts/verify_cli_state_comparisons.py)
+
+From the release directory, `python scripts/verify_cli_state_comparisons.py --regional` checks that the four diagnostic terms sum to the observed recall loss for all 164 same-person forward and reverse scan comparisons. It also compares each contribution with the independent regional-noise analysis for 82 forward pairs on the original map. When regenerating the study from scratch, run this check after `scripts/regional_noise.py`. For other input matrices use `python -m benchmark INPUT.npz OUTPUT --state-comparisons`. [Reading the four contributions](../benchmark/README.md#read-the-four-contributions-to-recall-loss)
 
 ## Cohort age summary
 
