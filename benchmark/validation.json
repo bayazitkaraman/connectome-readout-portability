@@ -399,5 +399,21 @@
       "results/headline-robustness/map_portability.csv": "2d769f90fb20ed94632c4c180fd3b8b7b2fdcad7f633f60995b9c53b257fd904",
       "results/headline-robustness/reporting_checks.json": "4b3e6b81e0115ad735257f474584c2da1aaaf55c622a70895a994e07cb9b855f"
     }
+  },
+  "revision_v030": {
+    "version": "0.3.0",
+    "validation_date": "2026-11-29",
+    "python": "3.10.19",
+    "replayed_inputs": "Existing local native NKI and Beijing structural matrices, archived input maps, source and repeat scores, penalties and regional-noise tables.",
+    "participants": {"nki": 25, "bnu1": 57},
+    "participant_map_pairs": 820,
+    "byte_identical_csvs": [
+      "results/alignment-ten-maps/participant_map.csv", "results/alignment-ten-maps/participant_mean.csv",
+      "results/alignment-ten-maps/summary.csv", "results/jnm-errors/participant_map.csv",
+      "results/jnm-errors/participants.csv", "results/jnm-errors/summary.csv"
+    ],
+    "byte_identical_figure_pngs": ["results/jnm-figures/noise_decomposition.png", "results/jnm-figures/alignment_maps.png"],
+    "byte_identical_alignment_checks": "results/alignment-ten-maps/validation.json",
+    "benchmark_unit_tests_passed": 7
   }
 }

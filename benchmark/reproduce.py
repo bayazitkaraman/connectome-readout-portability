@@ -137,9 +137,28 @@ def replay_extensions(out):
     execute(out, "scripts/summarize_map_portability.py")
     for script in ("plot_manuscript_figure", "regional_noise", "nki_visit_sensitivity", "schaefer200_repeat"):
         execute(out, f"scripts/{script}.py")
+    for script in ("alignment_ten_maps", "jnm_error_analysis"):
+        execute(out, f"scripts/{script}.py")
+    execute(out, "scripts/plot_jnm_portability.py", "--out", "results/jnm-figures")
 
 
-def verify(out):
+def verify_ten_maps(out):
+    """Check all six new tables, including identifiers, absolute errors and paired intervals."""
+    import pandas as pd
+
+    differences = {}
+    for subdir, people in (("alignment-ten-maps", "participant_mean"), ("jnm-errors", "participants")):
+        for table in ("participant_map", people, "summary"):
+            relative = f"results/{subdir}/{table}.csv"
+            expected = pd.read_csv(ROOT / relative, dtype={"target_id": str})
+            actual = pd.read_csv(out / relative, dtype={"target_id": str})
+            pd.testing.assert_frame_equal(expected, actual, check_exact=False, rtol=2e-8, atol=2e-8)
+            columns = expected.select_dtypes(include="number").columns
+            differences[relative] = (actual[columns] - expected[columns]).abs().max().to_dict()
+    return differences
+
+
+def verify(out, *, include_ten_maps=True):
     import pandas as pd
     import numpy as np
     checks = {"results/portability-path/path_summary.csv":["source_r2","target_r2","gap_r2"],
@@ -193,6 +212,8 @@ def verify(out):
         for col in columns:
             np.testing.assert_allclose(new[col],expected[col],atol=2e-8,rtol=2e-8,equal_nan=True)
         errors[rel]={c:float(np.max(np.abs(new[c]-expected[c]))) for c in columns}
+    if include_ten_maps:
+        errors.update(verify_ten_maps(out))
     (out/"replay_verification.json").write_text(json.dumps(errors,indent=2)+"\n",encoding="utf-8")
     print(f"Verified archived cohort summaries in {out}.")
 

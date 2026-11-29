@@ -7,9 +7,9 @@ For the main result, open the [input-map estimates](headline-robustness/map_port
 | Figure | Data shown | Plotting code |
 | --- | --- | --- |
 | [1. Matched noise and measured repeat scans](portability-path/Figure_1.pdf) | Panel **a** uses the [ten input maps and their mean](headline-robustness/map_portability.csv). Panels **b–d** use the [participant scores](portability-path/shift_people.csv) and [cohort summaries](portability-path/shift_summary.csv) on the original map. | [Figure 1 script](../scripts/plot_manuscript_figure.py) |
-| [2. Linear recall across 19 ridge penalties](portability-path/Figure_2.pdf) | [Participant-level visit scores](portability-path/visit_people.csv.gz) and [NKI reconstruction pairs](portability-path/rung_pairs.csv.gz). The NKI technical curves start from the odd-direction half of the first visit. | [Figures 2 and 3 script](../scripts/plot_manuscript_extension.py) |
-| [3. Alignment using unlabeled target states](portability-path/Figure_3.pdf) | [Participant-level scores](portability-baseline/people.csv) and [paired gains and intervals](portability-baseline/summary.csv) after observing 2,352 unlabeled target states. | [Figures 2 and 3 script](../scripts/plot_manuscript_extension.py) |
-| [4. Recall across target calibration budgets](calibration-budget-curve/Figure_4.pdf) | [Scores and gains at each budget](calibration-budget-curve/summary.csv) for the frozen readout, unlabeled alignment and labeled residual correction. | [Figure 4 script](../scripts/plot_calibration_budget.py) |
+| [2. Noise controls and individual recall errors](jnm-figures/noise_decomposition.pdf) | [Control-specific losses and decomposition](regional-noise/summary.csv) and [absolute errors averaged within participants](jnm-errors/participants.csv). | [Noise and alignment figures](../scripts/plot_jnm_portability.py) |
+| [3. Linear recall across 19 ridge penalties](portability-path/Figure_2.pdf) | [Participant-level visit scores](portability-path/visit_people.csv.gz) and [NKI reconstruction pairs](portability-path/rung_pairs.csv.gz). The NKI technical curves start from the odd-direction half of the first visit. | [Penalty and original-map alignment figures](../scripts/plot_manuscript_extension.py) |
+| [4. Unlabeled alignment across ten maps](jnm-figures/alignment_maps.pdf) | [Individual and map scores](alignment-ten-maps/participant_map.csv) and [paired gains and intervals](alignment-ten-maps/summary.csv) after observing 2,352 unlabeled target states. | [Noise and alignment figures](../scripts/plot_jnm_portability.py) |
 
 ## Main tables
 
@@ -17,8 +17,6 @@ For the main result, open the [input-map estimates](headline-robustness/map_port
 | --- | --- | --- |
 | 1 | Study design. Each row specifies which target information is available, which readout is applied, and how held-out labels are used for scoring. | [Matched-noise and transfer protocol](headline-robustness/protocol.md) · [Calibration protocol](calibration-budget-curve/protocol.md) · [Source-training protocol](source-augmentation/protocol.md) |
 | 2 | Displacement, trajectory correlation and relative amplitude by replacement graph on the original map. | [Cohort means and pair counts](portability-path/trajectory_summary.csv) · [Trajectory analysis](../scripts/describe_trajectory_pairs.py) |
-| 3 | Zero-label recall from the participant’s own scan, the average other donor, the closest other donor and the budget-matched pool. | [Decoder scores and paired gains](pipeline-robustness/task_comparison_summary.csv), rows with `task = linear` · [Analysis script](../scripts/summarize_benchmark_tasks.py) |
-| 4 | Closest-donor recall and its gain over the average other donor for four Beijing graph representations. | [Representation-specific estimates](pipeline-robustness/retuned_summary.csv), rows with `mode = retuned` and metrics `nearest` and `nearest_minus_mean_other` · [Retuning script](../scripts/pipeline_retuning.py) |
 
 ## Supplementary tables
 
@@ -35,7 +33,13 @@ The CSVs give the estimates at greater precision than the printed tables.
 | [S7](supplementary-tables/S7.csv) | Frozen, aligned and label-corrected scores at the same target-state budgets. | [Individual calibration scores](calibration-budget-curve/people.csv) |
 | [S8](supplementary-tables/S8.csv) | Graph density, donor selection and the share of excess loss captured by the spatial noise control. | [Cohort and donor summaries](reviewer-context/README.md) · [Ten-map spatial shares](headline-robustness/map_portability.csv) |
 | [S9](supplementary-tables/S9.csv) | Recall loss under isotropic noise, regional noise, noise matching the full spatial second moment and the measured repeat. | [Participant-by-map scores](regional-noise/participant_map.csv) · [Paired estimates](regional-noise/summary.csv) |
+| [S10](supplementary-tables/S10.csv) | Individual absolute errors under isotropic and regional noise, and the paired reduction in error. | [Participant-by-map errors](jnm-errors/participant_map.csv) · [Map estimates and paired intervals](jnm-errors/summary.csv) |
+| [S11](supplementary-tables/S11.csv) | Repeat recall before and after unlabeled alignment, and the paired gain in recall. | [Participant-by-map scores](alignment-ten-maps/participant_map.csv) · [Map estimates and paired intervals](alignment-ten-maps/summary.csv) |
 
 Section S9 also reports two checks alongside the table. [NKI visit-code sensitivity](nki-visit-sensitivity/summary.csv) repeats the ten-map comparison after excluding the uncertain visit code. [Beijing Schaefer-200 results](schaefer200-repeat/summary.csv) give the one-map comparison in the same 57 Beijing participants.
 
-For the fitted-score repeatability analysis, three-lag product recall and further controls, see the [study results summary](FINAL_RESULTS_SUMMARY.md). To regenerate the results from the source matrices, follow the [reproduction guide](../docs/REPRODUCIBILITY.md).
+## Supplementary figures and supporting analyses
+
+[Figure S1](portability-path/Figure_3.pdf) shows the original-map alignment scores. [Figure S2](calibration-budget-curve/Figure_4.pdf) shows recall across target calibration budgets. These plots and the Figure 3 penalty path retain their original archive filenames.
+
+The archive also contains [donor comparisons](pipeline-robustness/task_comparison_summary.csv), [donor selection by graph representation](pipeline-robustness/retuned_summary.csv), [fitted-score repeatability, three-lag product recall and further controls](FINAL_RESULTS_SUMMARY.md). To regenerate the results from the source matrices, follow the [reproduction guide](../docs/REPRODUCIBILITY.md).

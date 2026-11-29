@@ -25,11 +25,22 @@ If you already have the verified inputs, use this command instead. Replace `/pat
 python -m benchmark.reproduce replay --data-root /path/to/data
 ```
 
-Both routes check the graph inputs, fit and score the readouts, and write outputs under `replay/results/`. The replay includes the ten input maps, the regional-noise control, the NKI visit-label sensitivity, the one-map Beijing Schaefer-200 comparison and the four manuscript figures. It also reproduces the penalty paths, nonlinear recall, technical comparisons, alignment and calibration analyses. The earlier calibration scores are supplied as references for the budget-matched linear pooled decoder. [Scripts by study question](../scripts/README.md) · [Exact sequence of analysis calls](../benchmark/reproduce.py)
+Both routes check the graph inputs, fit and score the readouts, and write outputs under `replay/results/`. The replay includes the ten-map alignment and individual-error analyses, the regional-noise control, the NKI visit-label sensitivity, the one-map Beijing Schaefer-200 comparison, the four main figures and both supplementary figures. It also reproduces the penalty paths, nonlinear recall, technical comparisons and calibration analyses. The earlier calibration scores are supplied as references for the budget-matched linear pooled decoder. [Scripts by study question](../scripts/README.md) · [Exact sequence of analysis calls](../benchmark/reproduce.py)
+
+## Reproduce the ten-map comparisons
+
+The individual-error analysis uses the archived regional-noise and input-map score tables. From a working copy of v0.3.0, regenerate the error tables and both new main figures with
+
+```sh
+python scripts/jnm_error_analysis.py
+python scripts/plot_jnm_portability.py --out results/jnm-figures
+```
+
+To recompute alignment from the native matrices, run `python scripts/alignment_ten_maps.py`, then rerun the plotting command. The alignment script uses `data/nki/nki_reference.npz` and `data/replication_candidates/corr/bnu1_dkt_retest.npz`, the original source and repeat scores, and the fitted penalties and map definitions in `results/headline-robustness/`. It checks all 820 participant-map source and frozen scores and all 82 original-map alignment comparisons. A completed v0.2.1 replay can also run these three commands after copying the three new scripts into its `scripts/` directory. [Alignment inputs and outputs](../results/alignment-ten-maps/README.md) · [Error definitions](../results/jnm-errors/README.md) · [Three study scripts](../scripts/README.md)
 
 ## Check the output
 
-A successful run writes `replay/replay_verification.json`, which compares regenerated summary columns with the shipped tables. In the verified run, all 33 tables passed, the largest absolute difference across 125 checked columns was below 1.4 × 10⁻¹², and all four manuscript PNGs matched pixel for pixel. The public-source input route was separately checked against the NKI source and all 342 Beijing edge lists at three atlas scales. [Validation record](../benchmark/validation.json) · [Numerical results](../results/FINAL_RESULTS_SUMMARY.md)
+A successful full run writes `replay/replay_verification.json`. It checks the 33 earlier tables plus all six ten-map alignment and individual-error tables, including participant identifiers, scores, counts and intervals. In the earlier replay, all 33 tables passed and the largest absolute difference across 125 checked columns was below 1.4 × 10⁻¹². The public-source input route was separately checked against the NKI source and all 342 Beijing edge lists at three atlas scales. The v0.3.0 extension was replayed using locally available matrices and the archived score tables. [Validation record](../benchmark/validation.json) · [Numerical results](../results/FINAL_RESULTS_SUMMARY.md)
 
 For a separate test of the general-purpose command, use the prepared native matrices from the replay. The verification commands compare forward other-person transfer scores with the study archive.
 
