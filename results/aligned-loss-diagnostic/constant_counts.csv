@@ -1,0 +1,7 @@
+cohort,measure,participant_maps,n_people,mean,minimum,maximum,n_at_least_15
+bnu1,constant_source_parcels,570,57,0.19473684210526315,0,2,0
+bnu1,constant_target_parcels,570,57,0.5385964912280702,0,13,0
+bnu1,max_visit_count,570,57,0.6350877192982456,0,13,0
+nki,constant_source_parcels,250,25,2.996,0,28,16
+nki,constant_target_parcels,250,25,7.232,0,37,64
+nki,max_visit_count,250,25,7.608,1,37,64

@@ -127,7 +127,7 @@ def replay(out):
 
 def replay_extensions(out):
     for script in ("source_augmentation", "summarize_alignment_retention", "plot_manuscript_extension",
-                   "headline_robustness", "calibration_budget_curve", "plot_calibration_budget", "reviewer_context"):
+                   "headline_robustness", "calibration_budget_curve", "plot_calibration_budget", "cohort_context"):
         execute(out, f"scripts/{script}.py")
     execute(out, "-m", "benchmark", "data/nki/nki_reference.npz", "results/cli-state-nki",
             "--half", "odd", "--state-comparisons")
@@ -178,8 +178,8 @@ def verify(out, *, include_ten_maps=True):
               "results/headline-robustness/map_portability.csv":["excess_r2","excess_r2_low","excess_r2_high",
                     "retention_pct","spatial_share_pct","spatial_share_pct_low","spatial_share_pct_high"],
               "results/calibration-budget-curve/summary.csv":["frozen_r2","aligned_r2","labeled_r2","labeled_minus_aligned_lo","labeled_minus_aligned_hi"],
-              "results/reviewer-context/donor_context.csv":["people","closest_is_own","target_aware_gain","restricted_target_aware_gain"],
-              "results/reviewer-context/spatial_decomposition.csv":["estimate","lo","hi"],
+              "results/cohort-context/donor_context.csv":["people","closest_is_own","target_aware_gain","restricted_target_aware_gain"],
+              "results/cohort-context/spatial_decomposition.csv":["estimate","lo","hi"],
               **{f"results/cli-state-{cohort}/state_summary.csv":["displacement_pct","repeat_r2","isotropic_r2","spatial_noise_r2","aligned_r2"]
                  for cohort in ("nki","beijing")},
               "results/portability-path/shares_summary.csv":["own_share_pct","stranger_share_pct",

@@ -1,6 +1,8 @@
 # Wiring similarity and zero-label decoder transfer
 
-In two repeat-scan cohorts, choosing another person's decoder by the similarity of their structural connectivity to the target improved recall of a simulated random signal. Among cross-visit cases for which strangers offered comparably similar wiring, the estimated additional benefit of a personal source was close to zero, with appreciable uncertainty. In the NKI within-acquisition data, comparable strangers were unavailable for every target. These follow-up analyses were motivated by inspection of earlier results.
+The donor and similarity comparisons followed examination of transfer in the same cohorts.
+
+In two repeat-scan cohorts, choosing another person's decoder by the similarity of their structural connectivity to the target improved recall of a simulated random signal. Among cross-visit cases for which strangers offered comparably similar wiring, the estimated additional benefit of a personal source was close to zero, with appreciable uncertainty. In the NKI within-acquisition data, comparable strangers were unavailable for every target. The comparisons are exploratory.
 
 ## Choosing a donor before observing any target labels
 

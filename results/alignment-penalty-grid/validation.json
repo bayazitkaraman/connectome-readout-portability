@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0
+  ],
+  "datasets": 3,
+  "cohorts": 2,
+  "total_scored_rows": 19260,
+  "checked_common_penalty_rows": 6420,
+  "independently_checked_choices": 3210,
+  "calibration_role": 219,
+  "coral_shrinkage": 0.01,
+  "bootstrap_seed": 20261129,
+  "bootstrap_draws": 10000,
+  "absolute_check_errors": {
+    "common_validation_mse": 2.220446049250313e-16,
+    "common_repeat_r2": 6.661338147750939e-16,
+    "prediction_identity": 4.2799097599299785e-14
+  },
+  "nki_graph_hashes": {
+    "deterministic": "af0a4e46a1f60348250dc0b683cde30cdb28c7e2b18b23da717b9368e1c53510",
+    "probabilistic": "43aa92aa7eea86ddcbdc8abedb904cc1eb43e16877cb47d1f555c9a7aec0027d"
+  }
+}

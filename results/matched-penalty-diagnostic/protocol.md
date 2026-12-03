@@ -1,0 +1,11 @@
+# Fixed-penalty sensitivity analysis
+
+The term shares at the transfer-selected penalties and their variation across penalty strata were already known. This prompted the comparison at common penalties of 1 and 10.
+
+Relative ridge penalties of 1 and 10 are applied to every participant and all ten native input maps in deterministic NKI, probabilistic NKI, and Beijing. The NKI reconstructions use exactly the same 25 people and acquisitions. Beijing contributes the original 57 people.
+
+1. Use the recorded map weights, same direction of transfer, spectral radius 0.90, original source and target stream seeds, calibration/test separation, and the same ten recall delays. The effective ridge coefficient remains the stated multiple of each source design's mean column variance. The comparison matches this dimensionless multiple across all participants, maps and cohorts.
+2. For each fixed relative penalty, score the unaligned repeat, parcel rescaling, and target-to-source CORAL at 1% covariance shrinkage. Compute source minus repeat recall and its four signed terms in held-out R² units. The positive CORAL-minus-parcel loss contrast means that parcel rescaling retains more recall.
+3. Average the ten maps within each participant and then average participants equally. Give unaligned four-way loss shares (ratio of cohort means). Compare both penalties within the same participants and maps, including the paired change in the ratio of means. No relative penalties are selected from these results.
+4. Report interval estimates from 10,000 paired percentile bootstrap draws of participant identities (seed 20261129), keeping all maps, penalties, alignment conditions and, within NKI, reconstructions together. The intervals are pointwise and conditional on the tested maps and simulated streams. Check whether effects vary across maps using their cohort means.
+5. Verify missingness, participant-map alignment, source/repeat stream identity, exact map weights, and agreement of the signed terms with the direct loss. Check all archived selected conditions, including a replay of the 20 probabilistic cases selected at 100 only for verification. Independently compare the unaligned native results with the archived penalty analyses where the settings coincide.

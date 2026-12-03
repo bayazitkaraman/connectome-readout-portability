@@ -1,0 +1,20 @@
+{
+  "per_delay_records": 64200,
+  "participant_map_method_penalty_records": 6420,
+  "max_absolute_r2_discrepancies": {
+    "delay_loss_from_covariance_variance_bias": 4.618527782440651e-14,
+    "delay_source_error_from_covariance_coupling_means": 1.6073947728401095e-14,
+    "delay_loss_from_spatial_and_source_error": 3.730349362740526e-14,
+    "archive_source_r2": 1.6653345369377348e-16,
+    "archive_repeat_r2": 6.661338147750939e-16,
+    "archive_source_error_term": 1.1102230246251565e-16,
+    "archive_total_loss": 6.661338147750939e-16,
+    "archive_spatial": 7.105427357601002e-15
+  },
+  "reference_graph_hashes_nki": {
+    "deterministic": "af0a4e46a1f60348250dc0b683cde30cdb28c7e2b18b23da717b9368e1c53510",
+    "probabilistic": "43aa92aa7eea86ddcbdc8abedb904cc1eb43e16877cb47d1f555c9a7aec0027d"
+  },
+  "bootstrap_seed": 20261129,
+  "participant_bootstrap_draws": 10000
+}

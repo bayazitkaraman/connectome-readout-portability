@@ -16,11 +16,11 @@ The target is the product of the preceding three uniform input samples. The comp
 
 Every participant had positive target-local R². The transfer-tuned personal readout scored −0.00097 (NKI) and −0.00127 (Beijing) even on its own original graph under fresh inputs. Thus the frozen-transfer readouts already predicted close to a constant on the source graph. The score of a predictor fixed at zero was −0.00049 and −0.00053 respectively. Ordinary R² assigns exactly zero to the evaluation-sample mean.
 
-The nearest foreign decoder was selected using anatomical correlation with the target connectome before scoring. All 82 choices matched the previous linear analysis, with unique maxima. The mean foreign score averages the 24 or 56 donor scores within each target. The intervals use 10,000 paired resamples of target people, conditional on the fitted donor bank and input signals.
+The nearest foreign decoder was selected using anatomical correlation with the target connectome before scoring. All 82 choices matched the linear analysis, with unique maxima. The mean foreign score averages the 24 or 56 donor scores within each target. The intervals use 10,000 paired resamples of target people, conditional on the fitted donor bank and input signals.
 
 [Locked protocol](../../protocols/NONLINEAR_RECALL_PROTOCOL.md) · [Full estimates and intervals](summary.csv) · [Participant scores](participant_scores.csv) · [All donor comparisons](pair_scores.csv) · [Validation curves](validation_penalties.csv) · [Pooled training and validation assignments](pool_allocations.json) · [Seeds and settings](metadata.json)
 
-## Post hoc regularization diagnostic
+## Exploratory regularization diagnostic
 
 The original donor validation chose the grid maximum of 10,000 for all 600 NKI comparisons. In Beijing, 3,004 of 3,192 comparisons selected 1,000. A secondary analysis added quarter-decade spacing from 1 through 10⁸ and the exact source-mean predictor with zero slope. NKI selected that constant predictor in all 600 comparisons. Beijing selected finite penalties from 100 to 3,162, most frequently 316 (2,418 comparisons). The resulting nearest-minus-mean differences were −0.000034 [−0.000514, 0.000375] in NKI and −0.000107 [−0.000484, 0.000219] in Beijing.
 

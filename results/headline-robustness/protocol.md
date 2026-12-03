@@ -1,6 +1,8 @@
 # Input placement and graph sensitivity of repeat-scan portability
 
-This follow-up specification was written after the original paired outcomes and the earlier donor-selection sensitivities were known, before scoring the new matched-noise variants.
+Recall loss on the first map evaluated (map 10) motivated the matched-noise comparison. The paired results on that map and the donor-selection sensitivity results were known when the nine additional map keys and five alternative graph settings were specified, before those comparisons were scored.
+
+This sensitivity analysis evaluates the matched-noise contrast across input maps and graph and reservoir settings.
 
 ## Participants, targets and fixed choices
 

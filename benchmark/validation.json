@@ -47,13 +47,13 @@
       "labeled_minus_aligned_lo": 0.0,
       "labeled_minus_aligned_hi": 0.0
     },
-    "results/reviewer-context/donor_context.csv": {
+    "results/cohort-context/donor_context.csv": {
       "people": 0.0,
       "closest_is_own": 0.0,
       "target_aware_gain": 0.0,
       "restricted_target_aware_gain": 0.0
     },
-    "results/reviewer-context/spatial_decomposition.csv": {
+    "results/cohort-context/spatial_decomposition.csv": {
       "estimate": 0.0,
       "lo": 0.0,
       "hi": 0.0
@@ -353,11 +353,11 @@
       "results/calibration-budget-curve/people.csv": true,
       "results/calibration-budget-curve/summary.csv": true,
       "results/calibration-budget-curve/validation_losses.csv.gz": true,
-      "results/reviewer-context/direction_half_augmentation.csv": true,
-      "results/reviewer-context/donor_context.csv": true,
-      "results/reviewer-context/edge_density.csv": true,
-      "results/reviewer-context/numerical_context.csv": true,
-      "results/reviewer-context/spatial_decomposition.csv": true,
+      "results/cohort-context/direction_half_augmentation.csv": true,
+      "results/cohort-context/donor_context.csv": true,
+      "results/cohort-context/edge_density.csv": true,
+      "results/cohort-context/numerical_context.csv": true,
+      "results/cohort-context/spatial_decomposition.csv": true,
       "results/cli-state-nki/state_pairs.csv": true,
       "results/cli-state-nki/state_summary.csv": true,
       "results/cli-state-nki/run.json": true,

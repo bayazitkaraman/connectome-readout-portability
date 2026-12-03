@@ -1,0 +1,22 @@
+{
+  "native_pairs": 820,
+  "method_rows": 2460,
+  "participants": 82,
+  "calibration_rows": 2352,
+  "coral_shrinkage": 0.01,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261129,
+  "maximum_absolute_error": {
+    "unaligned_source_r2": 8.326672684688674e-17,
+    "unaligned_repeat_r2": 2.220446049250313e-16,
+    "parcel_source_r2": 8.326672684688674e-17,
+    "parcel_repeat_r2": 9.71445146547012e-17,
+    "coral_source_r2": 8.326672684688674e-17,
+    "coral_repeat_r2": 9.71445146547012e-17,
+    "unaligned_overall": 2.0816681711721685e-16,
+    "unaligned_regional": 1.1102230246251565e-16,
+    "unaligned_joint": 9.974659986866641e-17,
+    "unaligned_cross": 2.6645352591003757e-15,
+    "closure": 2.6645352591003757e-15
+  }
+}

@@ -1,0 +1,6 @@
+dataset_a,alpha_a,dataset_b,alpha_b,n_people,spearman
+nki_deterministic,1,nki_deterministic,10,25,0.6884615384615385
+nki_probabilistic,1,nki_probabilistic,10,25,0.6123076923076923
+beijing,1,beijing,10,57,0.8290121856365051
+nki_deterministic,1,nki_probabilistic,1,25,0.3946153846153846
+nki_deterministic,10,nki_probabilistic,10,25,0.713076923076923

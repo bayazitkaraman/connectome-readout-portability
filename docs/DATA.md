@@ -9,7 +9,7 @@ The study uses measured structural connectivity matrices and generates the recal
 
 ## Obtain the study inputs
 
-The NKI numerical-rerun count refers to executions. On the first-visit odd half, 20 runs yielded 2–10 distinct off-diagonal graphs per person (median four), and 246 of 500 recovered the reference graph. [Reconstruction counts](../results/reviewer-context/numerical_context.csv)
+The NKI numerical-rerun count refers to executions. On the first-visit odd half, 20 runs yielded 2–10 distinct off-diagonal graphs per person (median four), and 246 of 500 recovered the reference graph. [Reconstruction counts](../results/cohort-context/numerical_context.csv)
 
 The legacy NITRC visit-crosswalk host has an invalid certificate for its HTTPS alias. The preparation script retrieves the public file at the provider's HTTP address and verifies the complete SHA-256 against the published-source copy before reading it. The diffusion HDF and Beijing matrices are retrieved over HTTPS. [Pinned hashes](../data/nki/provenance.json)
 

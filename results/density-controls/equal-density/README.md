@@ -1,6 +1,8 @@
 # Refit after holding the number of positive edges fixed
 
-Within each cohort, retain the strongest strictly positive undirected edges in every first and second scan, using the minimum observed edge count as the common budget. This retains 177 of 3,403 possible edges per NKI graph and 1,291 per Beijing graph. Keep every participant, retain the original weights on surviving edges, and rescale the resulting reservoir to spectral radius 0.90. Rebuild all common-bank and candidate readouts with the original input sites, stimulation, validation, donor assignments, label allocations, and six calibration draws. Ties at the retention boundary are resolved by a single, scan-independent random permutation of atlas edges per cohort, first with seed 61973 and again with 61974. The two seeds and these choices were fixed before scoring. The cut split a tie in 31 of 50 NKI scans and 107 of 114 Beijing scans.
+The two tie-breaking seeds and the edge-retention rule were fixed before this comparison was scored.
+
+Within each cohort, retain the strongest strictly positive undirected edges in every first and second scan, using the minimum observed edge count as the common budget. This retains 177 of 3,403 possible edges per NKI graph and 1,291 per Beijing graph. Keep every participant, retain the original weights on surviving edges, and rescale the resulting reservoir to spectral radius 0.90. Rebuild all common-bank and candidate readouts with the original input sites, stimulation, validation, donor assignments, label allocations, and six calibration draws. Ties at the retention boundary are resolved by a single, scan-independent random permutation of atlas edges per cohort, first with seed 61973 and again with 61974. The cut split a tie in 31 of 50 NKI scans and 107 of 114 Beijing scans.
 
 | Outcome at eight target examples, equal donor share | NKI native | NKI fixed count | Beijing native | Beijing fixed count |
 |---|---:|---:|---:|---:|

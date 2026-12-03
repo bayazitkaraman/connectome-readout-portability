@@ -1,6 +1,8 @@
 # Individual repeat-score estimates and a held-out cohort baseline
 
-The outcome is a participant’s measured repeat-scan linear recall R² at the ridge penalty selected on other participants. This post hoc comparison covers ten native input maps for 25 NKI–Rockland and 57 Beijing participants. The question is how closely each estimate tracks the repeat score that was observed.
+The cohort-mean and rank comparisons were added after the participant-level errors of the noise controls had been examined.
+
+The outcome is a participant’s measured repeat-scan linear recall R² at the ridge penalty selected on other participants. This exploratory comparison covers ten native input maps for 25 NKI–Rockland and 57 Beijing participants. The question is how closely each estimate tracks the repeat score that was observed.
 
 | Estimate | NKI mean absolute error | Beijing mean absolute error | NKI mean within-map Spearman ρ | Beijing mean within-map Spearman ρ |
 | --- | ---: | ---: | ---: | ---: |

@@ -1,5 +1,5 @@
 {
-  "status": "Post hoc diagnostic after observing the original high-penalty selections",
+  "status": "Exploratory boundary-penalty diagnostic",
   "finite_alpha": [
     1e-14,
     1e-13,

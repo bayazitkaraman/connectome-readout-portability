@@ -137,7 +137,7 @@ def main():
     for name, frame in [("pairs", pairs), ("people", people), ("summary", summary),
                         ("validation", curves)]:
         frame.to_csv(OUT / f"boundary_{name}.csv", index=False)
-    meta = dict(status="Post hoc diagnostic after observing the original high-penalty selections",
+    meta = dict(status="Exploratory boundary-penalty diagnostic",
                 finite_alpha=GRID[np.isfinite(GRID)].tolist(),
                 additional_candidate="Infinity uses the exact source training mean with zero coefficients",
                 selection="Lowest validation error on own-to-repeat transfer among all people except target and donor",

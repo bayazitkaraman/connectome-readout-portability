@@ -164,7 +164,7 @@ def run():
     statistics.to_csv(OUT / "statistics.csv", index=False)
     descriptives = pd.DataFrame(descriptions)
     descriptives.to_csv(OUT / "descriptives.csv", index=False)
-    meta = {"classification": "exploratory follow-up to the pooled-augmentation result", "target_labels": BUDGET,
+    meta = {"classification": "exploratory pooled-decoder comparison", "target_labels": BUDGET,
             "calibration_repetitions": 6, "matched_other_scans": 3, "comparison": "own first minus other first",
             "anatomy": "Pearson correlation of raw, upper-triangular, off-diagonal edge weights including zeros",
             "primary": "Spearman correlation across target people, equal_donor",

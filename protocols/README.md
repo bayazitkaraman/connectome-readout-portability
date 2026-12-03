@@ -1,6 +1,6 @@
 # Study protocols
 
-These documents record the questions, choices and scoring rules for each analysis. The opening paragraphs identify which results were already known when each plan was written.
+These documents record the questions, scoring rules and, where documented, the results known when each analysis was specified.
 
 ## Decoder transfer and calibration
 
@@ -22,5 +22,7 @@ These documents record the questions, choices and scoring rules for each analysi
 | Acquisition and reconstruction | [Numerical perturbations](../results/numerical-repeat/PROTOCOL.md) and [Beijing Schaefer-200 repeat scans](../results/schaefer200-repeat/protocol.md) |
 | Recovering repeat-scan recall | [Unlabeled alignment](../results/portability-baseline/protocol.md), [labeled calibration budgets](../results/calibration-budget-curve/protocol.md) and [training across first-visit reconstructions](../results/source-augmentation/protocol.md) |
 | Sensitivity to a known individual calibration advantage | [Synthetic positive control](../results/density-controls/positive-control/PROTOCOL.md) |
+
+The [fixed-penalty diagnostic](../results/matched-penalty-diagnostic/protocol.md) followed the initial comparison at transfer-selected penalties. The [two-candidate analysis](../results/alignment-penalty-selection/protocol.md) then evaluated method-specific tuning at 1 and 10. The [six-candidate sensitivity analysis](../results/alignment-penalty-grid/protocol.md) widened this grid after the two-candidate results were examined, using the same participants, maps and evaluation streams.
 
 The [paper results index](../results/README.md) links the figures and tables to the corresponding outputs.

@@ -197,7 +197,7 @@ def main(hdf):
     assert max(errors)<1e-11 and max(correlations)<1e-12 and archive_error<1e-11
     for file,df in [('runs',rows),('cells',cells),('people',people),('summary',summary),('contrasts',diffs)]:
         df.to_csv(OUT/(file+'.csv'),index=False)
-    # Descriptive follow-up after seeing how often the original graph was reproduced.
+    # Summarize perturbed graphs that differ from the reference.
     simulations = rows[rows.condition.eq('input_mca')]
     groups = ['person','visit','half']
     distinct = simulations.groupby(groups).edge_sha256.nunique()

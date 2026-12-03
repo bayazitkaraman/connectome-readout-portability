@@ -1,0 +1,67 @@
+{
+  "method_rows": 6420,
+  "same_penalty_selected_method_rows": 3210,
+  "extra_validation_only_methods": 60,
+  "max_abs_loss_closure": 7.105427357601002e-15,
+  "archived_selected_max_abs": {
+    "source_r2": 8.326672684688674e-17,
+    "repeat_r2": 2.220446049250313e-16,
+    "total": 2.220446049250313e-16,
+    "overall": 1.457167719820518e-16,
+    "regional": 1.4432899320127035e-15,
+    "joint": 2.3314683517128287e-15,
+    "cross": 1.1102230246251565e-16
+  },
+  "prior_independent_native_cases": 1160,
+  "prior_native_max_abs": {
+    "source_r2": 8.326672684688674e-17,
+    "repeat_r2": 2.220446049250313e-16,
+    "overall": 1.1102230246251565e-16,
+    "projected_loss": 7.105427357601002e-15,
+    "cross": 1.249000902703301e-16
+  },
+  "selected_penalty_by_pairs": [
+    {
+      "dataset": "beijing",
+      "alpha": 1,
+      "participant_maps": 230
+    },
+    {
+      "dataset": "beijing",
+      "alpha": 10,
+      "participant_maps": 340
+    },
+    {
+      "dataset": "nki_deterministic",
+      "alpha": 10,
+      "participant_maps": 250
+    },
+    {
+      "dataset": "nki_probabilistic",
+      "alpha": 1,
+      "participant_maps": 23
+    },
+    {
+      "dataset": "nki_probabilistic",
+      "alpha": 10,
+      "participant_maps": 207
+    },
+    {
+      "dataset": "nki_probabilistic",
+      "alpha": 100,
+      "participant_maps": 20
+    }
+  ],
+  "reference_graph_hashes_nki": {
+    "deterministic": "af0a4e46a1f60348250dc0b683cde30cdb28c7e2b18b23da717b9368e1c53510",
+    "probabilistic": "43aa92aa7eea86ddcbdc8abedb904cc1eb43e16877cb47d1f555c9a7aec0027d"
+  },
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261129,
+  "fixed_relative_penalties": [
+    1,
+    10
+  ],
+  "coral_shrinkage": 0.01,
+  "calibration_states": 2352
+}

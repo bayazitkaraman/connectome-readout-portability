@@ -1,4 +1,4 @@
-"""Check the collaborator's quantitative claims against stored R² and structural matrices."""
+"""Check the quantitative portability results against stored R² and structural matrices."""
 import json
 from pathlib import Path
 

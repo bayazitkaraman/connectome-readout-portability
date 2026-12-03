@@ -1,0 +1,20 @@
+{
+  "bootstrap_seed": 20261129,
+  "bootstrap_draws": 10000,
+  "alpha_candidates": [
+    1,
+    10
+  ],
+  "target_val_role": 1,
+  "target_calibration_role": 219,
+  "target_test_role": 61,
+  "validation_length": 1176,
+  "validation_rows": 6420,
+  "prior_unaligned_rows": 2140,
+  "prior_max_abs_mse_error": 2.220446049250313e-16,
+  "independently_verified_held_out_choices": 9630,
+  "nki_graph_hashes": {
+    "deterministic": "af0a4e46a1f60348250dc0b683cde30cdb28c7e2b18b23da717b9368e1c53510",
+    "probabilistic": "43aa92aa7eea86ddcbdc8abedb904cc1eb43e16877cb47d1f555c9a7aec0027d"
+  }
+}

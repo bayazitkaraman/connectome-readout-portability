@@ -1,5 +1,7 @@
 # Study results summary
 
+The replay and figure numbers below apply to the public v0.4.0 study. For the accompanying paper, use the [current figure and table index](README.md) and [supplementary replay instructions](../docs/STUDY_REPLAY.txt).
+
 The main study asks how well a linear readout survives substitution of a second measured structural connectome under identical simulated inputs. First-to-second-visit analyses include 25 NKI–Rockland and 57 Beijing participants. Each participant receives equal weight in the cohort means. For the source data behind a particular display, use the [figure and table index](README.md).
 
 ## Main comparison

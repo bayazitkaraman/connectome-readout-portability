@@ -1,5 +1,7 @@
 # Accuracy and portability of a frozen connectome decoder
 
+The regularization-path comparison followed examination of the earlier frozen-transfer scores.
+
 In connectome-based reservoirs driven by identical simulated inputs, replacing a person’s first structural scan with their repeat scan displaced readout states by 132.3% of source training RMS in NKI and 56.9% in Beijing. A numerical rerun of the NKI first scan displaced the states by 3.9%, and using the other half of its diffusion directions displaced them by 57.7%. For linear recall, independent isotropic noise matched to the size of each repeat-scan displacement overestimated how well a frozen decoder would transfer at the penalty selected for transfer. From source R² of 0.191 in NKI and 0.237 in Beijing, matched noise left expected R² of 0.181 and 0.222. The repeat scans gave 0.043 and 0.153. The additional losses were 0.138 [paired 95% interval 0.092, 0.192] and 0.069 [0.053, 0.088]. [Matched-noise results](shift_summary.csv) · [Trajectory summaries](trajectory_summary.csv)
 
 At a weaker ridge penalty (α = 0.001), repeat-sized isotropic noise drove expected linear recall R² below zero for every participant. The measured repeat scan gave positive R² for 0 of 25 NKI participants and 1 of 57 Beijing participants. Displacement magnitude was sufficient for widespread failure at this penalty, and the two perturbations produced different mean losses. For three-lag product recall, the best mean fixed-graph R² under 0.1% state noise was 0.063 in NKI and 0.139 in Beijing. Mean numerical-rerun scores in NKI were below zero throughout the penalty path. These product results leave the specific contribution of between-visit wiring changes unresolved.
@@ -128,7 +130,7 @@ Wiring similarity helped select a donor in both cohorts. A matched stranger exce
 
 ## Methods and reproducibility
 
-This follow-up was prompted by review of the prior results. We evaluated the 19 original decade-spaced penalties from 10⁻¹⁴ through 10⁴, four additional decades through 10⁸, and the exact zero-slope model. The latter predicts the training-label mean and can score slightly below zero on fresh inputs. The linear outcome averages ten delay-specific R² values. The nonlinear outcome predicts the product of the preceding three scalar inputs. Each source fit used 2,352 training steps. Each source–target evaluation used four fresh 512-step streams. Neither fitting nor penalty selection used evaluation outcomes from that target.
+The analysis evaluated the 19 original decade-spaced penalties from 10⁻¹⁴ through 10⁴, four additional decades through 10⁸, and the exact zero-slope model. The latter predicts the training-label mean and can score slightly below zero on fresh inputs. The linear outcome averages ten delay-specific R² values. The nonlinear outcome predicts the product of the preceding three scalar inputs. Each source fit used 2,352 training steps. Each source–target evaluation used four fresh 512-step streams. Neither fitting nor penalty selection used evaluation outcomes from that target.
 
 The forward visit analysis used 82 own-repeat pairs and all 3,792 directed stranger pairs. NKI used odd directions and Beijing used whole scans. For each ordered pair, the target participant and visit determined the test inputs on both graphs. The NKI technical comparisons span all 100 original visit/half cells. They followed the original perturbation protocol and keyed test streams to the source visit. Scores within each comparison use identical signals. The technical and forward-visit summaries average different source cells and test streams.
 
@@ -136,7 +138,7 @@ For each fixed penalty, we averaged over donors within target, or over reruns wi
 
 The archived linear and nonlinear transfer operating points were reproduced across all directed stranger comparisons. A separate implementation tested both tasks on 14 graph pairs across all 24 penalties, using an independent state recurrence, singular-value solver and explicit predictions. The maximum absolute difference for a checked R² between −1 and 1 was 4.0 × 10⁻¹¹. [Visit-pair checks](visit_checks.json) · [Technical-rerun checks](rung_metadata.json) · [Independent verification](checks.json) · [Visit pair data](visit_pairs.csv.gz) · [Technical pair data](rung_pairs.csv.gz)
 
-From the repository root with the study inputs and earlier study tables available, run the following commands. The full benchmark replay also runs these steps.
+From the repository root with the study inputs and reference tables available, run the following commands. The full benchmark replay also runs these steps.
 
 ```shell
 python scripts/run_visit_portability_path.py

@@ -1,6 +1,6 @@
 {
   "title": "Readout transfer across repeat structural connectomes",
-  "description": "Benchmark software and derived results for evaluating frozen readouts across repeat structural connectomes. Version 0.4.0 reports four signed contributions to recall loss, compares individual recall estimates with a held-out cohort mean, measures rank agreement, and tests regularized covariance alignment against parcel rescaling across ten input maps. Original software is distributed under MIT and original derived tables and figures under CC BY 4.0. Third-party software and study inputs retain their source terms.",
+  "description": "Software and derived results for evaluating decoder recall across repeat structural connectomes. Version 0.5.1 includes the four signed loss contributions before and after alignment, a paired deterministic and probabilistic NKI reconstruction comparison, prediction moments, and held-out comparisons of six ridge penalties for CORAL and parcel rescaling. The original software uses MIT and derived tables and figures use CC BY 4.0. Upstream materials retain their original terms.",
   "upload_type": "software",
   "creators": [
     {
@@ -9,7 +9,13 @@
       "orcid": "0000-0001-5175-5671"
     }
   ],
-  "version": "0.4.0",
+  "version": "0.5.1",
+  "publication_date": "2026-12-03",
   "license": "mit",
-  "keywords": ["structural connectomes", "reservoir computing", "repeat scans", "decoder transfer"]
+  "keywords": [
+    "structural connectomes",
+    "reservoir computing",
+    "repeat scans",
+    "decoder transfer"
+  ]
 }

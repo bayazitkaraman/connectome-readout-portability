@@ -1,0 +1,67 @@
+{
+  "archive_sha256": "9e084ace6509de76e35adba79319ce5aa2b53f299e1d9898fb6e7fd84ec28e8f",
+  "reference_graph_hashes": {
+    "deterministic": "af0a4e46a1f60348250dc0b683cde30cdb28c7e2b18b23da717b9368e1c53510",
+    "probabilistic": "43aa92aa7eea86ddcbdc8abedb904cc1eb43e16877cb47d1f555c9a7aec0027d"
+  },
+  "primary_nki_participants": 25,
+  "reference_matrices_per_pipeline": 100,
+  "direction_half": "odd",
+  "radius": 0.9,
+  "map_keys": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "relative_penalties": [
+    1e-14,
+    1e-13,
+    1e-12,
+    1e-11,
+    1e-10,
+    1e-09,
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "bootstrap_seed": 20261129,
+  "bootstrap_draws": 10000,
+  "conditional_on": "fixed maps, streams, shrinkage and held-out ridge selections; participants resampled in pairs",
+  "n_repeated_measures_per_pipeline_method": 250,
+  "deterministic_replay_agreement": {
+    "unaligned_source_r2": 8.326672684688674e-17,
+    "unaligned_repeat_r2": 9.71445146547012e-17,
+    "overall": 1.0321604682062002e-16,
+    "regional": 1.0408340855860843e-16,
+    "joint": 9.8879238130678e-17,
+    "cross": 1.4988010832439613e-15,
+    "parcel_source_r2": 8.326672684688674e-17,
+    "parcel_repeat_r2": 9.020562075079397e-17,
+    "coral_source_r2": 8.326672684688674e-17,
+    "coral_repeat_r2": 9.71445146547012e-17,
+    "validation_mse_relative": 3.372936950492308e-16
+  },
+  "max_abs_four_term_closure": 2.185751579730777e-15,
+  "max_abs_total_direct_loss_difference": 0.0,
+  "independent_numerical_check": {
+    "participant_map_methods": 24,
+    "max_absolute_score_or_component_difference": 1.5543122344752192e-15
+  }
+}

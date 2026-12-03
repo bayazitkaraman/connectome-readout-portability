@@ -1,0 +1,7 @@
+{
+  "selection_rule": "validation_mapwise",
+  "target_comparison": "CORAL minus parcel squared error / input variance",
+  "scored_delays": 10700,
+  "scored_pairs": 1070,
+  "max_abs_delay_closure": 1.1629586182948515e-14
+}

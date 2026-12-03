@@ -15,6 +15,6 @@ The rank correlation compares the participant's anatomical similarity advantage 
 | Beijing | 0.90 | +0.00176 | 0.151 | −0.133 to 0.430 |
 | Beijing | 1.00 | +0.00134 | 0.057 | −0.212 to 0.317 |
 
-With both the radius and source ridge varied, correlations ranged from 0.314 to 0.735 in NKI and from 0.057 to 0.269 in Beijing. The mean accuracy gain spanned −0.00002 to +0.01695 in NKI and +0.00028 to +0.00712 in Beijing. At the original setting, comparisons against the previously saved per-participant, per-comparator, per-draw R² values differed by less than 1e−16 in both cohorts. The exercise measures accuracy at eight labels and does not estimate label savings.
+With both the radius and source ridge varied, correlations ranged from 0.314 to 0.735 in NKI and from 0.057 to 0.269 in Beijing. The mean accuracy gain spanned −0.00002 to +0.01695 in NKI and +0.00028 to +0.00712 in Beijing. At the original setting, comparisons against the reference per-participant, per-comparator, per-draw R² values differed by less than 1e−16 in both cohorts. The exercise measures accuracy at eight labels and does not estimate label savings.
 
 [All NKI settings](nki/summary.csv) · [All Beijing settings](bnu1/summary.csv). Each cohort directory also includes its validation-selected source penalties and raw scores. Run `python scripts/scan_swap_regime_sensitivity.py` from the project root.

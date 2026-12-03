@@ -35,14 +35,14 @@ REQUIRED = (
     "results/pipeline-robustness/README.md",
     "CITATION.cff","LICENSE","LICENSE-data.txt",".zenodo.json",
     "scripts/plot_manuscript_extension.py","scripts/source_augmentation.py","scripts/summarize_alignment_retention.py",
-    "scripts/headline_robustness.py","scripts/calibration_budget_curve.py","scripts/reviewer_context.py",
+    "scripts/headline_robustness.py","scripts/calibration_budget_curve.py","scripts/cohort_context.py",
     "scripts/verify_cli_state_comparisons.py","scripts/plot_calibration_budget.py",
     "results/source-augmentation/summary.csv","results/portability-baseline/retention_intervals.csv",
     "results/headline-robustness/checks.json","results/headline-robustness/summary.csv",
     "scripts/summarize_map_portability.py", "results/headline-robustness/map_portability.csv",
     "results/headline-robustness/reporting_checks.json",
     "results/calibration-budget-curve/checks.json","results/calibration-budget-curve/summary.csv",
-    "results/reviewer-context/age_aggregate.csv","results/reviewer-context/spatial_decomposition.csv",
+    "results/cohort-context/age_aggregate.csv","results/cohort-context/spatial_decomposition.csv",
     "results/anatomy-advantage/statistics.csv",
     *(f"results/portability-path/Figure_{i}.{extension}" for i in (2,3) for extension in ("pdf","png")),
     *(f"results/calibration-budget-curve/Figure_4.{extension}" for extension in ("pdf","png")),
@@ -81,7 +81,7 @@ def members():
                 add(p.relative_to(ROOT))
     for folder in ("nonlinear-recall","numerical-repeat","pipeline-robustness","transfer-similarity","portability-path",
                    "nki-split-half","density-controls","source-augmentation","portability-baseline",
-                   "headline-robustness","reviewer-context","calibration-budget-curve","supplementary-tables",
+                   "headline-robustness","cohort-context","calibration-budget-curve","supplementary-tables",
                    "regional-noise","nki-visit-sensitivity","schaefer200-repeat"):
         for p in (ROOT/"results"/folder).rglob("*"):
             if p.is_file() and p.suffix in ALLOWED_RESULT:

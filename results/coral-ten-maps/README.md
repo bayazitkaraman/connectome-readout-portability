@@ -1,6 +1,6 @@
 # Covariance and parcel alignment on held-out repeat scans
 
-The comparison asks whether whitening the target states and recoloring them with the source covariance improves recall beyond matching each parcel's mean and standard deviation. Both methods used the same 2,352 source training states and 2,352 unlabeled target calibration states. Each transformed four fresh test signals, using the original source decoder and intercept. The covariance method is a target-to-source adaptation of CORAL with 1% shrinkage toward an identity matrix scaled by the domain's mean parcel variance. The [analysis protocol](protocol.md) gives the transformation and the two additional shrinkage settings specified before running the comparison.
+The comparison asks whether whitening the target states and recoloring them with the source covariance improves recall beyond matching each parcel's mean and standard deviation. Both methods used the same 2,352 source training states and 2,352 unlabeled target calibration states. Each transformed four fresh test signals, using the original source decoder and intercept. The covariance method is a target-to-source adaptation of CORAL with 1% shrinkage toward an identity matrix scaled by the domain's mean parcel variance. The [analysis protocol](protocol.md) gives the transformation and the two additional shrinkage settings specified before scoring CORAL.
 
 | Ten-map mean | NKI (25 participants) | Beijing (57 participants) |
 | --- | ---: | ---: |

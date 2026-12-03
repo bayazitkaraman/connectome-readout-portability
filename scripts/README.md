@@ -1,5 +1,7 @@
 # Study analysis scripts
 
+The replay and figure numbers below apply to the public v0.4.0 study. For the accompanying paper, use the [current figure and table index](../results/README.md) and [supplementary replay instructions](../docs/STUDY_REPLAY.txt).
+
 The paper asks whether noise on a first-scan reservoir predicts how a frozen decoder will perform on a measured repeat. The scripts below reproduce the comparisons in the paper. To run them together from the source matrices, use the study replay. It stages the inputs, runs the scripts in dependency order and checks the regenerated results. [Reproduction guide](../docs/REPRODUCIBILITY.md) · [Paper figures and tables](../results/README.md)
 
 ## Main comparison and sensitivity analyses

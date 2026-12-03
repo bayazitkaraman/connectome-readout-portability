@@ -158,7 +158,7 @@ def alignment_figure(results, *, coral=False):
     a.set_xlim(-.55, pooled_position + .65)
     a.grid(axis="y", color=GRID, lw=.5)
     a.set_ylabel(gain_label)
-    a.set_xlabel("Input map (10 = original)")
+    a.set_xlabel("Input map (10 = reference)")
     # Common scales allow both cohorts to be read against the same identity line.
     limits = np.array([people[[reference, method]].min().min(),
                        people[[reference, method]].max().max()])

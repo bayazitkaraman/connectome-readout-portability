@@ -1,5 +1,7 @@
 # Reproduce the repeat-connectome study
 
+The replay and figure numbers below apply to the public v0.4.0 study. For the accompanying paper, use the [current figure and table index](../results/README.md) and [supplementary replay instructions](STUDY_REPLAY.txt).
+
 The study replay starts from the NKI and Beijing structural connectomes and regenerates the reported analyses in a new directory. To inspect the numbers immediately, open the archived tables. To try the method on fictional participants, use the short example on the repository home page. [Figure and table index](../results/README.md) · [Synthetic example](../README.md#run-the-synthetic-example)
 
 ## Set up Python
@@ -48,7 +50,7 @@ python scripts/individual_score_comparators.py
 
 ## Check the output
 
-A successful full run writes `replay/replay_verification.json`. It checks the 33 earlier tables plus 13 tables for parcel alignment, individual errors, the cohort baseline and the CORAL comparison. The table comparisons check identifiers, counts, estimates and intervals. In the earlier replay, all 33 tables passed and the largest absolute difference across 125 checked columns was below 1.4 × 10⁻¹². The public-source input route was separately checked against the NKI source and 342 Beijing edge lists at three atlas scales. The subsequent analyses were run with verified local matrices and archived reference tables. [Validation record](../benchmark/validation.json) · [Numerical results](../results/FINAL_RESULTS_SUMMARY.md)
+A successful toolbox replay writes `replay/replay_verification.json`. It compares identifiers, counts, estimates and intervals with their reference tables. Use the commands in `docs/STUDY_REPLAY.txt` for the full set of manuscript analyses.
 
 For a separate test of the general-purpose command, use the prepared native matrices from the replay. The verification commands compare forward other-person transfer scores with the study archive.
 
@@ -65,4 +67,4 @@ From the release directory, `python scripts/verify_cli_state_comparisons.py --re
 
 ## Cohort age summary
 
-To regenerate the NKI age summary, obtain the public Rockland imaging index from the linked sources. From the prepared replay directory, run `python scripts/reviewer_context.py --nki-age-index /path/to/aws_links.csv`. The script checks the provider hash, matches the baseline diffusion and T1 ages, and exports cohort aggregates. [Age sources and checksum](../results/density-controls/age_sources.md) · [Cohort and donor summaries](../results/reviewer-context/README.md)
+To regenerate the NKI age summary, obtain the public Rockland imaging index from the linked sources. From the prepared replay directory, run `python scripts/cohort_context.py --nki-age-index /path/to/aws_links.csv`. The script checks the provider hash, matches the baseline diffusion and T1 ages, and exports cohort aggregates. [Age sources and checksum](../results/density-controls/age_sources.md) · [Cohort and donor summaries](../results/cohort-context/README.md)

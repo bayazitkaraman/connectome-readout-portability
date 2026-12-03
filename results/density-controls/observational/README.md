@@ -32,7 +32,7 @@ The primary equal-donor associations at 0, 8, 16 and 32 labels were 0.718, 0.720
 
 The early area under the performance curve uses trapezoidal integration over 0, 8, 16 and 32 labels, divided by 32 to stay in R² units. In NKI the equal-donor personal gain was 0.00367 [−0.00115, 0.01078], and the 25% gain was 0.00933 [−0.00081, 0.02159]. In Beijing those gains were 0.00051 [−0.00117, 0.00189] and 0.00539 [0.00167, 0.00920]. Across the six equally weighted budgets (8 to 256), the previously reported 25% gains were 0.00397 in NKI and 0.00232 in Beijing. These differ from the early area and from the zero-label comparison. [Every budget and normalized early area](budget_curves.csv)
 
-The runner matches the previous eight-label pairwise gains and raw correlations for every comparison. A separate statsmodels implementation with a different optimizer reproduced all primary raw and density-adjusted fixed slopes in both cohorts within 0.0000014, and a separate residual-rank calculation corroborated the partial correlations. [Independent numerical checks](independent_check.json)
+The runner reproduces the eight-label pairwise gains and raw correlations for every comparison. A separate statsmodels implementation with a different optimizer reproduced all primary raw and density-adjusted fixed slopes in both cohorts within 0.0000014, and a separate residual-rank calculation corroborated the partial correlations. [Independent numerical checks](independent_check.json)
 
 ```sh
 python scripts/density_associations.py

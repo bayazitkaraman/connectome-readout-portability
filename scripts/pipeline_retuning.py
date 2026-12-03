@@ -142,7 +142,7 @@ def main():
                    validation=pd.concat(losses, ignore_index=True))
     for name, df in outputs.items():
         df.to_csv(OUT / f"retuned_{name}.csv", index=False)
-    info = dict(status="Post hoc donor-only regularization sensitivity",
+    info = dict(status="Exploratory donor-only regularization sensitivity",
                 method="Train on source visit, validate paired transfer on 55 other people; common alpha for own and foreign",
                 stages="Train role 0, validation role 1, test role 61; original stream IDs and atlas-matched inputs",
                 selection="Minimum mean validation MSE across other people and ten equally weighted delays",

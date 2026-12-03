@@ -59,7 +59,7 @@ def map_panel(ax, records):
     ax.set_yticks([0, .05, .10, .15], ["0", "0.05", "0.10", "0.15"])
     ax.grid(axis="y", color="#d1d7da", lw=.5, alpha=.85)
     ax.set_ylabel("Expected noise R²\nminus repeat-scan R²")
-    ax.set_xlabel("Input map (10 = original)")
+    ax.set_xlabel("Input map (10 = reference)")
     panel_title(ax, "a", "Isotropic noise and measured repeat scans across input maps")
 
 
@@ -105,7 +105,7 @@ def figure(results, out):
     a.tick_params(axis="y", length=0, pad=6)
     a.spines["left"].set_visible(False)
     a.grid(axis="x", color="#d1d7da", lw=.5, alpha=.85)
-    panel_title(a, "b", "State displacement on the original map", x=-.163)
+    panel_title(a, "b", "State displacement on the reference map", x=-.163)
 
     for ax, low_penalty in [(b,True), (c,False)]:
         if low_penalty:

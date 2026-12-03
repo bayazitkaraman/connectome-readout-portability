@@ -1,0 +1,82 @@
+Supplementary code and data
+A test–retest diagnostic for decoder recall loss across structural connectomes
+Bayazit Karaman
+
+Start with results/README.md for the figures and tables in this paper. Tables
+S1–S19 are in results/jnm-diagnostic-tables/. The archived supplementary-tables/
+directory uses the earlier v0.4.0 numbering.
+For use with your own regionally aligned graphs, see benchmark/README.md.
+The NKI and Beijing source data are available from the providers listed in
+docs/DATA.md. No input scan matrices are included.
+
+Setup
+Use Python 3.10.19 and install the pinned dependencies from this archive's root:
+    python -m pip install -r benchmark/requirements-study.txt
+
+Checks and figures from the distributed tables
+    python -m unittest discover -s benchmark/tests -v
+    python scripts/planted_loss_diagnostic.py
+    python scripts/plot_aligned_loss_diagnostic.py
+    python scripts/plot_paired_pipeline.py
+    python scripts/plot_matched_penalty_diagnostic.py
+    python scripts/export_matched_penalty_tables.py
+    python scripts/selected_prediction_contrast.py
+    python scripts/export_prediction_tables.py
+    python scripts/selected_moment_uncertainty.py
+    python scripts/export_alignment_grid_table.py
+
+The synthetic validation writes results/planted-loss-diagnostic/validation.csv.
+It compares known expectations with the signed contributions of the toolbox.
+The plotting commands rebuild Figures 1 and 2 and supplementary Figure S3 from the
+distributed summaries.
+
+Replay from the public connectomes
+To prepare the inputs and reproduce the underlying analyses in a fresh work
+directory, start at the repository root and use either:
+    python -m benchmark.reproduce replay --fetch
+or:
+    python -m benchmark.reproduce replay --data-root /path/to/verified/study/data
+
+Then switch to the generated replay directory (cd replay) and run:
+    python scripts/aligned_loss_diagnostic.py
+    python scripts/plot_aligned_loss_diagnostic.py
+    python scripts/nki_paired_pipelines.py
+    python scripts/plot_paired_pipeline.py
+    python scripts/matched_penalty_diagnostic.py
+    python scripts/plot_matched_penalty_diagnostic.py
+    python scripts/export_matched_penalty_tables.py
+    python scripts/alignment_penalty_selection.py
+    python scripts/prediction_moments.py
+    python scripts/selected_prediction_contrast.py
+    python scripts/export_prediction_tables.py
+    python scripts/selected_moment_uncertainty.py
+    python scripts/alignment_penalty_grid.py
+    python scripts/export_alignment_grid_table.py
+
+The first replay command copies the study scripts, prepares the native reference
+tables and verifies the public base analyses. The commands above evaluate
+the diagnostic before and after alignment at transfer-selected penalties, render Figure 2, and repeat the
+pipeline comparison using the unperturbed deterministic and probabilistic
+graphs from the same two NKI acquisitions to render Figure S3. The fixed-penalty analysis then applies both alpha=1 and alpha=10 to every map and participant. Its plotting and export commands generate Figure 1 and machine-readable Tables S14 and S15. For a working copy with the verified
+inputs already installed under data/ and the provided reference tables present,
+these commands can instead run directly at the repository root.
+The alignment-penalty selection script computes 1,176-step validation errors on the other participants and scores method-specific choices. The prediction-moment script records each held-out delayed input and pair of predictions through their measured means, variances and centered covariances. The selected-contrast script uses both analyses to compare the two repeat predictors directly at their chosen penalties. The table export regenerates S16–S18 and the within-participant rank-dependence summary from these results.
+Table S19 reports six-candidate validation. The script checks the 6,420 fixed-penalty rows at 1 and 10 against their reference values and outputs all six map-specific validation errors, held-out scores, selected penalties, paired bootstrap contrasts and prediction moments.
+Use a separate working copy for recomputation; the checksums cover the supplied
+release files, and PDF creation dates can differ across plotting runs.
+
+Inputs for the study analyses:
+    data/nki/inputs.h5
+    data/nki/nki_reference.npz
+    data/replication_candidates/corr/bnu1_dkt_retest.npz
+Each participant's identical maps, stream roles and held-out labels are used
+for both NKI pipelines. For the transfer-selected protocol, the ridge penalty is selected by the same rule within
+each reconstruction. For the matched comparison every participant and map uses each prespecified relative penalty. See results/matched-penalty-diagnostic/protocol.md and results/nki-paired-pipelines/protocol.md for the
+inclusion criteria, endpoints and order of tuning, calibration and evaluation.
+
+Release and licensing
+The v0.5.1 release includes this study's code and derived results. See CITATION.cff
+for the software citation and manifest-sha256.json for file checksums. Original
+software and documentation use MIT. Original derived tables and figures use
+CC BY 4.0. Upstream code and study inputs retain their own terms. See LICENSE,
+LICENSE-data.txt and vendor/LICENSE.
