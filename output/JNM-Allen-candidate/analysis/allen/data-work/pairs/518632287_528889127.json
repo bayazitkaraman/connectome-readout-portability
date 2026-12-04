@@ -1,0 +1,61 @@
+{
+  "mouse": 518632287,
+  "container": 528889127,
+  "status": "included",
+  "matched_cells": 39,
+  "source": {
+    "container": 528889127,
+    "session": 530645663,
+    "protocol": "three_session_A",
+    "date": "2016-07-25T22:42:40Z",
+    "donor": 518632287,
+    "external_mouse": "246775",
+    "depth": 350,
+    "genotype": "Scnn1a-Tg3-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/Ai93(TITL-GCaMP6f)",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/530645663.nwb",
+    "nwb_etag": "\"6c5e7d6eb0c2c5780599d4658e36f0e6-25\"",
+    "nwb_bytes": 413117089,
+    "input_cells": 109,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 49,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033179999999902066,
+    "accessed_remote_bytes": 94349985
+  },
+  "repeat": {
+    "container": 528889127,
+    "session": 530773844,
+    "protocol": "three_session_B",
+    "date": "2016-07-26T22:32:31Z",
+    "donor": 518632287,
+    "external_mouse": "246775",
+    "depth": 350,
+    "genotype": "Scnn1a-Tg3-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/Ai93(TITL-GCaMP6f)",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/530773844.nwb",
+    "nwb_etag": "\"4236fa3665088285c616cf9531c59c8a-14\"",
+    "nwb_bytes": 225410586,
+    "input_cells": 84,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 29,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.03325000000018008,
+    "accessed_remote_bytes": 88047130
+  },
+  "npz_sha256": "04b692fe63e936cc273d101e064c4b0b3fbb15cbaf5908c998d14ad947e505d7"
+}

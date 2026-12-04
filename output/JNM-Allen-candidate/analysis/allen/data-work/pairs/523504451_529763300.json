@@ -1,0 +1,61 @@
+{
+  "mouse": 523504451,
+  "container": 529763300,
+  "status": "included",
+  "matched_cells": 39,
+  "source": {
+    "container": 529763300,
+    "session": 529763302,
+    "protocol": "three_session_B",
+    "date": "2016-07-19T19:16:28Z",
+    "donor": 523504451,
+    "external_mouse": "250605",
+    "depth": 350,
+    "genotype": "Nr5a1-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/wt",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/529763302.nwb",
+    "nwb_etag": "\"49fa522578b648bb0780e63b056798d8-12\"",
+    "nwb_bytes": 195869453,
+    "input_cells": 65,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 49,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033179999999902066,
+    "accessed_remote_bytes": 78428941
+  },
+  "repeat": {
+    "container": 529763300,
+    "session": 530318805,
+    "protocol": "three_session_A",
+    "date": "2016-07-22T15:27:45Z",
+    "donor": 523504451,
+    "external_mouse": "250605",
+    "depth": 350,
+    "genotype": "Nr5a1-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/wt",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/530318805.nwb",
+    "nwb_etag": "\"c84a9a98447bc2a483339cd059162f1a-20\"",
+    "nwb_bytes": 334849705,
+    "input_cells": 58,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 50,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.03317000000015469,
+    "accessed_remote_bytes": 77948585
+  },
+  "npz_sha256": "3df651f264ef30400132a03926c74b702c06a60bccdd812e7cd2e78150f1b15e"
+}

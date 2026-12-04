@@ -1,0 +1,61 @@
+{
+  "mouse": 501139861,
+  "container": 511510675,
+  "status": "included",
+  "matched_cells": 182,
+  "source": {
+    "container": 511510675,
+    "session": 509962140,
+    "protocol": "three_session_B",
+    "date": "2016-03-23T23:41:26Z",
+    "donor": 501139861,
+    "external_mouse": "228786",
+    "depth": 275,
+    "genotype": "Rorb-IRES2-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/Ai93(TITL-GCaMP6f)",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/509962140.nwb",
+    "nwb_etag": "\"fbbf7d50c884102a1d988122eefd02e6-29\"",
+    "nwb_bytes": 484720524,
+    "input_cells": 261,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 50,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033179999999902066,
+    "accessed_remote_bytes": 130301836
+  },
+  "repeat": {
+    "container": 511510675,
+    "session": 510214538,
+    "protocol": "three_session_A",
+    "date": "2016-03-24T21:53:32Z",
+    "donor": 501139861,
+    "external_mouse": "228786",
+    "depth": 275,
+    "genotype": "Rorb-IRES2-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/Ai93(TITL-GCaMP6f)",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/510214538.nwb",
+    "nwb_etag": "\"6f197809a0ec60cb1f98eabb4fd3ab6d-40\"",
+    "nwb_bytes": 670189117,
+    "input_cells": 284,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 31,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.03324999999999534,
+    "accessed_remote_bytes": 141706813
+  },
+  "npz_sha256": "b4a236191834c855835b4bae177064a8920ae648252dc1cc69a0c92c8587fc66"
+}

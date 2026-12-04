@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite this software and the original datasets listed in docs/DATA.md."
-title: "Readout transfer across repeat structural connectomes"
-version: "0.5.1"
-date-released: 2026-12-03
-url: "https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.5.1"
+title: "Readout transfer across repeat structural connectomes and neural recordings"
+version: "0.6.0"
+date-released: 2026-12-04
+url: "https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.6.0"
 type: software
 authors:
   - given-names: Bayazit
@@ -15,7 +15,7 @@ license:
   - MIT
   - CC-BY-4.0
 abstract: >-
-  Benchmark and derived study results for frozen readouts of simulated
-  signals on repeat structural connectomes. The MIT license covers original
-  code and its documentation. CC BY 4.0 covers original tables and figures.
-  Upstream software and datasets retain their original terms.
+  Benchmark and derived results for frozen decoder transfer in simulations
+  on repeat structural connectomes and measured mouse visual cortex recordings.
+  The MIT license covers original code and documentation. CC BY 4.0 covers
+  original tables and figures. Upstream materials retain their original terms.

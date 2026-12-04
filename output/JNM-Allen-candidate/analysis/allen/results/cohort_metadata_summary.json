@@ -1,0 +1,46 @@
+{
+  "metadata_md5": "3f68c123f439b0d48d2b6379f2ff2500",
+  "pairs_sha256": "ba618422e7afae4ecbcc5d1335a9cf8791ac2ed8a28e30160bc57aeffb9c2706",
+  "n_mice": 20,
+  "counts": {
+    "sex": {
+      "F": 8,
+      "M": 12
+    },
+    "cre_line": {
+      "Cux2-CreERT2": 7,
+      "Emx1-IRES-Cre": 1,
+      "Nr5a1-Cre": 2,
+      "Rbp4-Cre_KL100": 1,
+      "Rorb-IRES2-Cre": 4,
+      "Scnn1a-Tg3-Cre": 5
+    },
+    "imaging_depth_um": {
+      "175": 8,
+      "275": 5,
+      "350": 6,
+      "375": 1
+    },
+    "source_protocol": {
+      "three_session_A": 7,
+      "three_session_B": 13
+    }
+  },
+  "ranges": {
+    "source_age_days": {
+      "min": 77,
+      "median": 99.5,
+      "max": 141
+    },
+    "interval_days": {
+      "min": 0.9250694444444445,
+      "median": 1.0496759259259258,
+      "max": 10.97255787037037
+    },
+    "matched_cells": {
+      "min": 38,
+      "median": 110.0,
+      "max": 224
+    }
+  }
+}

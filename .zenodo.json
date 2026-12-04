@@ -1,6 +1,6 @@
 {
-  "title": "Readout transfer across repeat structural connectomes",
-  "description": "Software and derived results for evaluating decoder recall across repeat structural connectomes. Version 0.5.1 includes the four signed loss contributions before and after alignment, a paired deterministic and probabilistic NKI reconstruction comparison, prediction moments, and held-out comparisons of six ridge penalties for CORAL and parcel rescaling. The original software uses MIT and derived tables and figures use CC BY 4.0. Upstream materials retain their original terms.",
+  "title": "Readout transfer across repeat structural connectomes and neural recordings",
+  "description": "Software and derived results for a test–retest diagnostic of decoder transfer. The connectome analyses benchmark frozen readouts, parcel rescaling and covariance alignment in NKI–Rockland, Beijing and Hangzhou. The Allen Brain Observatory analysis applies the four-part diagnostic to tracked cells across two recording sessions in 20 mice. The release includes source manifests, replay scripts, participant- and mouse-level scores, and bootstrap estimates. Original code uses MIT and original derived tables and figures use CC BY 4.0. Upstream materials retain their original terms.",
   "upload_type": "software",
   "creators": [
     {
@@ -9,13 +9,15 @@
       "orcid": "0000-0001-5175-5671"
     }
   ],
-  "version": "0.5.1",
-  "publication_date": "2026-12-03",
+  "version": "0.6.0",
+  "publication_date": "2026-12-04",
   "license": "mit",
   "keywords": [
     "structural connectomes",
     "reservoir computing",
     "repeat scans",
-    "decoder transfer"
+    "decoder transfer",
+    "neural decoding",
+    "two-photon recordings"
   ]
 }

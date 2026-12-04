@@ -1,0 +1,22 @@
+{
+  "id": "0025913",
+  "edge_r": 0.2790015234511068,
+  "next_edge": 0.6964352799697392,
+  "cohort_edge_mean": 0.846041095229553,
+  "mean_constant": 11.7,
+  "next_constant": 2.5,
+  "median_constant": 0.0,
+  "gain": {
+    "coral_0.01": -0.6633116812659542,
+    "coral_0.1": 0.0233984686620965,
+    "coral_joint": -2.8788702227158387
+  },
+  "map11_validation": 5.680100029580135,
+  "map11_other_median": 0.22543029476768423,
+  "other56_map11_full_cohort": {
+    "coral_0.001": "method       alpha\ncoral_0.001  0.01     56",
+    "coral_joint": "method      alpha\ncoral_0.01  0.01     56"
+  },
+  "seed": 20261129,
+  "draws": 10000
+}

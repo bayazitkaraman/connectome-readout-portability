@@ -1,0 +1,24 @@
+{
+  "n_mice": 20,
+  "source_metadata_md5": "3f68c123f439b0d48d2b6379f2ff2500",
+  "approached": 25,
+  "qualified_metadata_mice": 116,
+  "valid_metadata_containers": 144,
+  "common_movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+  "frame_luminance_sha256": "1f3939ec7b312bb8c1c1de1ea7e1aa212775c9e4a822764cab5c261ae8df4192",
+  "matched_cells_range": [
+    38,
+    224
+  ],
+  "median_matched_cells": 110.0,
+  "interval_days_range": [
+    0.9250694444444445,
+    10.97255787037037
+  ],
+  "median_interval_days": 1.0496759259259258,
+  "total_duplicate_onsets": 4,
+  "total_skipped_imaging_ticks": 1602,
+  "worst_timestamp_discrepancy_sec": 0.0,
+  "original_bytes": 17124083191,
+  "cached_extraction_bytes": 154833691
+}

@@ -1,8 +1,20 @@
-# Figures and tables in the paper
+# Decoder transfer results
 
-The diagnostic reports loss of mean held-out R² for a frozen readout. A positive term contributes to the measured loss. For adaptation comparisons, Figures 1 and 2 and Tables S1 and S15 state the subtraction order explicitly. Ten input maps are averaged within each participant. [Supplement replay commands](../docs/STUDY_REPLAY.txt)
+The connectome estimates average ten maps within each participant. In the Allen recording analysis each of 20 mice supplies one pair of sessions. A positive signed loss means accuracy fell from the source to the repeat. [Replay the analyses](../docs/FINAL_STUDY_REPLAY.md)
 
-## Main figures
+## Figures and comparisons in v0.6.0
+
+| Figure or comparison | Underlying results |
+| --- | --- |
+| Figure 1. Repeat recall across six penalties in four connectome datasets | [Figure](../output/JNM-candidate-work/analysis/figure-example/recall_by_penalty_external.png) · [Fixed penalties](../output/JNM-candidate-work/analysis/figure-example/fixed_penalty_recall_external.csv) · [Separate tuning](../output/JNM-candidate-work/analysis/figure-example/selected_penalty_recall_external.csv) |
+| Figure 2. Signed loss terms at common penalties in NKI and Beijing | [Figure](matched-penalty-diagnostic/matched_penalty.pdf) · [Means and paired intervals](matched-penalty-diagnostic/summary.csv) · [Plotting script](../scripts/plot_matched_penalty_diagnostic.py) |
+| Figure 3. Movie frame decoding across sessions in mouse visual cortex | [Figure](../output/JNM-Allen-candidate/analysis/allen/allen_recorded.png) · [Mouse-level fixed-penalty scores](../output/JNM-Allen-candidate/analysis/allen/results/mouse_fixed.csv) · [Separate tuning](../output/JNM-Allen-candidate/analysis/allen/results/mouse_selected.csv) · [Within-session comparison](../output/JNM-Allen-candidate/analysis/allen/results/trial_reference.csv) |
+| Wide and jointly tuned Beijing grids | [Estimates](../output/JNM-candidate-work/analysis/beijing/estimates.csv) · [Case sensitivity](../output/JNM-candidate-work/analysis/beijing-case-review/README.md) |
+| Repeatability across independent stream families | [Agreement estimates](../output/JNM-candidate-work/analysis/refits/agreement.csv) |
+| Hangzhou external cohort | [Participant-level scores](../output/JNM-candidate-work/analysis/hangzhou/fixed_participant_scores.csv.gz) · [Paired contrasts](../output/JNM-candidate-work/analysis/hangzhou/contrasts.csv) |
+| Worked example of the four terms | [Beijing scan pair](../output/JNM-candidate-work/analysis/figure-example/participant_example.csv) |
+
+## Baseline figures in v0.5.1
 
 | Figure | Files |
 | --- | --- |
@@ -12,7 +24,7 @@ The diagnostic reports loss of mean held-out R² for a frozen readout. A positiv
 | 4. Linear recall across 19 ridge penalties | [Figure](portability-path/Figure_2.pdf) · [Participant and technical comparisons](portability-path/README.md) |
 | 5. Parcel and covariance alignment | [Figure](jnm-figures/coral_alignment.pdf) · [CORAL estimates](coral-ten-maps/README.md) |
 
-## Main tables
+## Baseline tables in v0.5.1
 
 | Table | What it reports | Source |
 | --- | --- | --- |
@@ -21,7 +33,7 @@ The diagnostic reports loss of mean held-out R² for a frozen readout. A positiv
 | 3 | Individual repeat-score error and within-map rank agreement for the cohort mean and noise controls. Rank agreement is reported for the three controls. | [Estimates, paired differences and intervals](individual-score-comparators/summary.csv) · [Analysis definitions](individual-score-comparators/README.md) |
 | 4 | Displacement, trajectory correlation and relative amplitude by replacement graph on the original map. | [Cohort means and pair counts](portability-path/trajectory_summary.csv) · [Trajectory analysis](../scripts/describe_trajectory_pairs.py) |
 
-## Supplementary tables
+## Baseline supplementary tables in v0.5.1
 
 Use jnm-diagnostic-tables/ for Tables S1–S19 in the accompanying paper. The separate supplementary-tables/ directory retains the tables and numbering of the public v0.4.0 release.
 
@@ -49,7 +61,7 @@ Use jnm-diagnostic-tables/ for Tables S1–S19 in the accompanying paper. The se
 
 Section S9 also reports two checks alongside the table. [NKI visit-code sensitivity](nki-visit-sensitivity/summary.csv) repeats the ten-map comparison after excluding the uncertain visit code. [Beijing Schaefer-200 results](schaefer200-repeat/summary.csv) give the one-map comparison in the same 57 Beijing participants.
 
-## Supplementary figures and supporting analyses
+## Additional baseline figures and analyses
 
 [Figure S3](nki-paired-pipelines/paired_pipeline.pdf) shows the paired NKI tractography comparisons. [Plotting script](../scripts/plot_paired_pipeline.py)
 

@@ -1,0 +1,61 @@
+{
+  "mouse": 505143553,
+  "container": 511510718,
+  "status": "included",
+  "matched_cells": 190,
+  "source": {
+    "container": 511510718,
+    "session": 510345479,
+    "protocol": "three_session_B",
+    "date": "2016-03-25T15:47:49Z",
+    "donor": 505143553,
+    "external_mouse": "231584",
+    "depth": 175,
+    "genotype": "Cux2-CreERT2/Cux2-CreERT2;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/Ai93(TITL-GCaMP6f)",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/510345479.nwb",
+    "nwb_etag": "\"8c08599e488cd48078a9515df4f22483-36\"",
+    "nwb_bytes": 598456561,
+    "input_cells": 331,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 30,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033249999999952706,
+    "accessed_remote_bytes": 142326001
+  },
+  "repeat": {
+    "container": 511510718,
+    "session": 510514474,
+    "protocol": "three_session_A",
+    "date": "2016-03-26T15:29:24Z",
+    "donor": 505143553,
+    "external_mouse": "231584",
+    "depth": 175,
+    "genotype": "Cux2-CreERT2/Cux2-CreERT2;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/Ai93(TITL-GCaMP6f)",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/510514474.nwb",
+    "nwb_etag": "\"7c2537fb2c58ebeaca12fdd96aa45776-35\"",
+    "nwb_bytes": 584866820,
+    "input_cells": 226,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 31,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033249999999952706,
+    "accessed_remote_bytes": 133979140
+  },
+  "npz_sha256": "93affa78b3d39a3d540044a5fd99923763002d23ea0a3f036076d95e68911fd6"
+}

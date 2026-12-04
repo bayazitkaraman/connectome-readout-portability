@@ -1,0 +1,61 @@
+{
+  "mouse": 504614214,
+  "container": 512124562,
+  "status": "included",
+  "matched_cells": 67,
+  "source": {
+    "container": 512124562,
+    "session": 512124564,
+    "protocol": "three_session_B",
+    "date": "2016-04-06T15:27:52Z",
+    "donor": 504614214,
+    "external_mouse": "234831",
+    "depth": 275,
+    "genotype": "Rorb-IRES2-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/wt",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/512124564.nwb",
+    "nwb_etag": "\"40d250ba0719b3c28a285d65b9afcf0b-15\"",
+    "nwb_bytes": 241520202,
+    "input_cells": 91,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 61,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.03316999999992731,
+    "accessed_remote_bytes": 89476682
+  },
+  "repeat": {
+    "container": 512124562,
+    "session": 512270518,
+    "protocol": "three_session_A",
+    "date": "2016-04-07T15:29:01Z",
+    "donor": 504614214,
+    "external_mouse": "234831",
+    "depth": 275,
+    "genotype": "Rorb-IRES2-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/wt",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/512270518.nwb",
+    "nwb_etag": "\"eda0cd62109fd1a6310ead50fa731648-24\"",
+    "nwb_bytes": 389810018,
+    "input_cells": 90,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 52,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033170000000041,
+    "accessed_remote_bytes": 93063010
+  },
+  "npz_sha256": "6dbeb1df5b2e82430a0cc70b7f067241bb9beb82dc52d1850d1ee2013fe7fab5"
+}

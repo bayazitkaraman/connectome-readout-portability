@@ -1,0 +1,66 @@
+{
+  "seed": 20261119,
+  "bootstrap_seed": 20261120,
+  "bootstrap_draws": 10000,
+  "map": 10,
+  "settings": {
+    "task": "recall",
+    "lags": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "warmup": 200,
+    "train_steps": 2352,
+    "validation_steps": 1176,
+    "test_steps": 512,
+    "test_streams": 4,
+    "penalties": [
+      1e-14,
+      1e-13,
+      1e-12,
+      1e-11,
+      1e-10,
+      1e-09,
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ]
+  },
+  "archive": {
+    "nki": {
+      "n": 25,
+      "archive_max_error": 0.0,
+      "data_file": "data/nki/nki_reference.npz",
+      "sha256": "47625de2e0f2c430b7236b8dcc0c69bf36c039ad5be04a949b4e2f91336e880e"
+    },
+    "bnu1": {
+      "n": 57,
+      "archive_max_error": 0.0,
+      "data_file": "data/replication_candidates/corr/bnu1_dkt_retest.npz",
+      "sha256": "5da9aebacf192f379baa974c824454e569d9e32a6df252e1647f8d5daa882d0e"
+    }
+  },
+  "software": {
+    "python": "3.10.19",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2"
+  }
+}

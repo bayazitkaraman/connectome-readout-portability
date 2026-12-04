@@ -1,11 +1,13 @@
-# Data for the repeat-connectome benchmark
+# Source data for the decoder-transfer benchmark
 
-The study uses measured structural connectivity matrices and generates the recall signals in software. Reproducing the paper requires the source connectomes. The synthetic example generates its own matrices, and the study tables can be inspected directly. [Synthetic input and NPZ schema](../benchmark/README.md) · [Results index](../results/FINAL_RESULTS_SUMMARY.md)
+The human analyses simulate recall using measured structural connectivity. The mouse analysis scores recorded calcium responses against the mean pixel intensity of the movie. Source downloads are required to recompute the scores. The synthetic example generates its own matrices, and the derived tables can be inspected directly. [Synthetic input and NPZ schema](../benchmark/README.md) · [Results index](../results/README.md)
 
 | Source | Study inputs | Where to obtain them |
 |---|---|---|
 | NKI–Rockland | 25 participants with two visits, two diffusion-direction halves per visit, and 20 perturbed numerical reconstructions per half. The forward visit analysis uses the odd directions from each visit. | [Kiar archive used in this study](https://doi.org/10.5281/zenodo.4041549) · [Visit crosswalk](http://fcon_1000.projects.nitrc.org/indi/enhanced/public_crosswalk_ids_08242023.csv) · [File and matrix checksums](../data/nki/provenance.json) |
 | Beijing Normal University, CoRR BNU1 | 57 participants with two visits. The primary analysis uses DKT whole-scan matrices. Schaefer 200 and 300 are used in the separate parcellation analysis. | [Beijing cohort paper](https://doi.org/10.1038/sdata.2015.56) · [m2g data](https://docs.neurodata.io/m2g/paper/data.html) · [DKT source manifest](../data/replication_candidates/corr/bnu1_source_manifest.json) · [Schaefer 200](../results/pipeline-robustness/schaefer200_manifest.json) and [300](../results/pipeline-robustness/schaefer300_manifest.json) manifests |
+| Hangzhou Normal University, CoRR HNU1 | First two visits of 30 participants, with 60 released DKT structural matrices. | [Hangzhou cohort paper](https://doi.org/10.1371/journal.pone.0144963) · [Matrix URLs and checksums](../output/JNM-candidate-work/analysis/hangzhou/manifest.csv) |
+| Allen Brain Observatory, Visual Coding two-photon survey | Primary visual cortex recordings from the same cells across two visits in 20 mice. Each pair includes ten complete presentations of Natural Movie One per session. | [Dataset and attribution](https://registry.opendata.aws/allen-brain-observatory/) · [Cohort paper](https://doi.org/10.1038/s41593-019-0550-9) · [Session manifest](../output/JNM-Allen-candidate/analysis/allen/data-work/sessions.csv) · [Selection and replay instructions](../output/JNM-Allen-candidate/analysis/allen/README.md) |
 
 ## Obtain the study inputs
 

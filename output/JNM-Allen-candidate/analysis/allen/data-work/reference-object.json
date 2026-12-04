@@ -1,0 +1,13 @@
+{
+  "source_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/511434920.nwb",
+  "sha256": "e2e3334511d57fb503b7ce39bbd93b0737f0c1056540bcd67214aad21b345637",
+  "multipart_etag": "29b69c00521e3e83eeca73c595eda66f-22",
+  "bytes": 358621523,
+  "direct_nwb_crosscheck": {
+    "source_session": 511434920,
+    "indexed_fluorescence_values": 36,
+    "matched_cells_checked": 3,
+    "mean_grayscale_frames_checked": 4,
+    "agreed_exactly": true
+  }
+}

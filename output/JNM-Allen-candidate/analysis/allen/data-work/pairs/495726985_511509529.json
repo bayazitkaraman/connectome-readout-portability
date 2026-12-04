@@ -1,0 +1,61 @@
+{
+  "mouse": 495726985,
+  "container": 511509529,
+  "status": "included",
+  "matched_cells": 158,
+  "source": {
+    "container": 511509529,
+    "session": 500964514,
+    "protocol": "three_session_B",
+    "date": "2016-01-29T00:13:34Z",
+    "donor": 495726985,
+    "external_mouse": "222420",
+    "depth": 175,
+    "genotype": "Cux2-CreERT2/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/Ai93(TITL-GCaMP6f)",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/500964514.nwb",
+    "nwb_etag": "\"8468b09754b9c9a4c36cfac12b88e4fe-25\"",
+    "nwb_bytes": 413971346,
+    "input_cells": 214,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 52,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033179999999902066,
+    "accessed_remote_bytes": 129807250
+  },
+  "repeat": {
+    "container": 511509529,
+    "session": 501271265,
+    "protocol": "three_session_A",
+    "date": "2016-02-01T22:26:07Z",
+    "donor": 495726985,
+    "external_mouse": "222420",
+    "depth": 175,
+    "genotype": "Cux2-CreERT2/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/Ai93(TITL-GCaMP6f)",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/501271265.nwb",
+    "nwb_etag": "\"c10612057fc128469a85d70c8a3bb510-34\"",
+    "nwb_bytes": 565631796,
+    "input_cells": 215,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 53,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033170000000041,
+    "accessed_remote_bytes": 131521332
+  },
+  "npz_sha256": "415b9d6f503a0dbbd404c0930f864c3cc95a08062c6dd9de7674af0d808c3626"
+}

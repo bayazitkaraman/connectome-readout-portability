@@ -1,24 +1,25 @@
-# Measuring decoder transfer across repeat structural connectomes
+# A test–retest diagnostic for decoder transfer
 
-This toolbox measures how much recall a trained decoder retains when the same simulated input is applied to a second structural connectome. The decoder keeps its first-scan weights. Four signed terms divide its change in recall into contributions from the overall state displacement, differences in displacement magnitude across regions, joint changes across regions and alignment of the prediction change with the first-scan errors. The reservoir simulation uses [conn2res](vendor/README.md).
+This toolbox measures how a decoder’s accuracy changes when its fitted weights are applied to a second visit. Four signed terms account for the loss in terms of overall state displacement, differences in displacement magnitude across regions or cells, joint changes, and the interaction between the change in prediction and the original errors. The human analyses simulate recall on measured structural connectomes using conn2res. The Allen analysis uses recorded activity from the same cells on two days. [Diagnostic and synthetic example](benchmark/README.md) · [Simulation code](vendor/README.md)
 
-[Download v0.5.1](https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.5.1) · [Use your own repeat scans](benchmark/README.md#run-your-own-repeat-scan-data) · [Find the figures and Tables S1–S19](results/README.md) · [Reproduce the analyses](docs/STUDY_REPLAY.txt)
+[Download v0.6.0](https://github.com/bayazitkaraman/connectome-readout-portability/releases/tag/v0.6.0) · [Use your own repeat scans](benchmark/README.md#run-your-own-repeat-scan-data) · [Explore the results](results/README.md) · [Reproduce the study](docs/FINAL_STUDY_REPLAY.md)
 
-## What changed when the repeat states were aligned?
+## Alignment across repeat structural connectomes
 
-The study tested ten input maps in 25 NKI–Rockland participants and 57 Beijing participants. The NKI deterministic and probabilistic reconstructions came from the same paired acquisitions. At a common ridge penalty of 1, covariance alignment (CORAL) gave higher mean repeat recall than parcel rescaling in all three datasets. At 10, parcel rescaling gave higher mean recall in all three. CORAL used 1% covariance shrinkage throughout this comparison. [Common-penalty results](results/matched-penalty-diagnostic/README.md) · [Four contributions before and after alignment](results/aligned-loss-diagnostic/README.md)
-
-When each method could choose its own penalty, validation on other participants selected among 0.1, 0.3, 1, 3, 10 and 30. The table gives mean held-out repeat recall across the ten maps.
+Ten input maps were tested in three cohorts. The deterministic and probabilistic NKI reconstructions use the same paired scans from 25 participants. Beijing and Hangzhou contribute 57 and 30 participants respectively. At a common ridge penalty of 1, covariance alignment (CORAL) gave higher mean repeat recall than parcel rescaling in all four datasets. At 10, parcel rescaling gave higher recall throughout. The table gives held-out results when each method’s penalty was chosen separately from six candidates using other participants. CORAL used 1% covariance shrinkage. [Fixed and tuned comparisons](output/JNM-candidate-work/analysis/figure-example) · [Hangzhou participant results](output/JNM-candidate-work/analysis/hangzhou)
 
 | Dataset | Parcel rescaling R² | CORAL R² | CORAL minus parcel R² (paired 95% interval) |
 | --- | ---: | ---: | ---: |
 | NKI, deterministic | 0.0944 | 0.1075 | 0.0130 (−0.0060 to 0.0346) |
 | NKI, probabilistic | 0.1253 | 0.1360 | 0.0107 (−0.0136 to 0.0417) |
 | Beijing | 0.1974 | 0.2489 | 0.0515 (0.0465 to 0.0630) |
+| Hangzhou | 0.1764 | 0.2300 | 0.0537 (0.0391 to 0.0639) |
 
-In Beijing, validation selected 0.1 for CORAL on all 570 participant–map pairs. At the selected penalties CORAL retained more covariance with the delayed input, with nearly the same mean prediction variance as parcel rescaling. The two NKI intervals included zero. These comparisons apply to the tested penalties and shrinkage. [Six-penalty results](results/alignment-penalty-grid/README.md) · [Table S19](results/jnm-diagnostic-tables/S19.csv) · [Prediction moments](results/prediction-moments/README.md)
+On fresh Beijing test streams, a wider ridge search gave a CORAL advantage of 0.0816 R² at 1% covariance shrinkage. When validation could also select shrinkage, the median gain was 0.106 R² and one participant lost 2.88. All 57 participants contributed to the primary results. [Wider penalty grid](output/JNM-candidate-work/analysis/beijing/README.md) · [Participant sensitivity](output/JNM-candidate-work/analysis/beijing-case-review/README.md) · [Repeated simulation on each scan](output/JNM-candidate-work/analysis/refits/README.md)
 
-The release also includes the planted disturbances with known loss components, the paired NKI tractography comparison, and the comparison of individual repeat scores against noise controls and a cohort-mean estimate. [Planted disturbances](results/planted-loss-diagnostic/README.md) · [NKI reconstructions](results/nki-paired-pipelines/README.md) · [Individual errors and ranks](results/individual-score-comparators/README.md)
+## Decoding a movie across two recording sessions
+
+In the Allen Brain Observatory recordings, a frozen decoder estimated movie frame intensity from identified cells in mouse visual cortex. At a common ridge penalty of 1, per-cell rescaling and CORAL reduced mean accuracy relative to the unaligned decoder. At 30, each gained about 0.025 R² over the unaligned decoder at that penalty. When other mice’s validation scores selected each method’s penalty, mean repeat R² across 20 mice was 0.105 without alignment, 0.067 with per-cell rescaling and 0.072 with CORAL. The paired CORAL gain over per-cell rescaling was 0.0058 R² (95% interval −0.0342 to 0.0252). These comparisons apply to held-out presentations of the same movie. [Recording analysis and replay](output/JNM-Allen-candidate/analysis/allen/README.md) · [Within-session reference](output/JNM-Allen-candidate/analysis/allen/results/trial_reference.csv)
 
 ## Run the synthetic example
 
@@ -38,13 +39,10 @@ If your lab has one labeled connectivity matrix per person per visit, list the C
 
 ## Data and reproduction
 
-- The results index links each paper figure and table to its underlying files. [Study results](results/README.md)
-- The data guide identifies the NKI and Beijing matrices and the checksums used to verify them. [Source data](docs/DATA.md)
-- The reproduction guide gives the full replay commands for downloaded or locally stored inputs. [Current paper replay](docs/STUDY_REPLAY.txt) · [Underlying toolbox replay](docs/REPRODUCIBILITY.md)
-- The protocols document the designs and analysis choices for individual comparisons. [Study protocols](protocols/README.md)
+The source manifests identify the connectomes, recording sessions and checksums. The replay guide gives the commands for each cohort, the worked Beijing comparison and the within-session recording reference. [Source data](docs/DATA.md) · [Study replay](docs/FINAL_STUDY_REPLAY.md) · [Toolbox replay](docs/REPRODUCIBILITY.md)
 
 ## Citation and licenses
 
-Bayazit Karaman, *Readout transfer across repeat structural connectomes*, v0.5.1 (2026). Please cite the original datasets when using them. [Software citation](CITATION.cff) · [Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.24537512) · [Data and software sources](benchmark/SOURCES.md)
+Bayazit Karaman, *Readout transfer across repeat structural connectomes and neural recordings*, v0.6.0 (2026). Please cite the original datasets when using them. [Software citation](CITATION.cff) · [Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.24537512) · [Data and software sources](docs/DATA.md)
 
 The author's original code and documentation use the MIT license. Original derived tables and figures use CC BY 4.0. The bundled conn2res code retains its BSD 3-Clause license, and the input datasets retain their providers' terms. [MIT](LICENSE) · [CC BY 4.0](LICENSE-data.txt) · [conn2res license](vendor/LICENSE)

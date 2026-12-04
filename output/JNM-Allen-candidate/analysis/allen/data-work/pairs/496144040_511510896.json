@@ -1,0 +1,61 @@
+{
+  "mouse": 496144040,
+  "container": 511510896,
+  "status": "included",
+  "matched_cells": 43,
+  "source": {
+    "container": 511510896,
+    "session": 502741583,
+    "protocol": "three_session_B",
+    "date": "2016-02-18T16:50:39Z",
+    "donor": 496144040,
+    "external_mouse": "226219",
+    "depth": 375,
+    "genotype": "Rbp4-Cre_KL100/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/wt",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/502741583.nwb",
+    "nwb_etag": "\"1beea808987a8dae0f38624882957664-14\"",
+    "nwb_bytes": 219787167,
+    "input_cells": 76,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 31,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033249999999952706,
+    "accessed_remote_bytes": 84520863
+  },
+  "repeat": {
+    "container": 511510896,
+    "session": 502962794,
+    "protocol": "three_session_A",
+    "date": "2016-02-19T18:04:40Z",
+    "donor": 496144040,
+    "external_mouse": "226219",
+    "depth": 375,
+    "genotype": "Rbp4-Cre_KL100/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/wt",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/502962794.nwb",
+    "nwb_etag": "\"063df8f8b7c5f00a1642a819e068d4be-23\"",
+    "nwb_bytes": 373236651,
+    "input_cells": 79,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 1,
+    "skipped_imaging_ticks": 31,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033249999999952706,
+    "accessed_remote_bytes": 86975403
+  },
+  "npz_sha256": "530e3f4c2ed346ca6fbbdf54b7cfd9cb856cf4045a9cf170a61e661b0195afed"
+}

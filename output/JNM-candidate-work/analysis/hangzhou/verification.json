@@ -1,0 +1,36 @@
+{
+  "hashes_verified": 60,
+  "live_s3_etags_verified": 60,
+  "wiring_same_upper_triangle_definition": {
+    "HNU1": {
+      "n": 30,
+      "own_mean": 0.8479278201354926,
+      "own_closest": 16,
+      "ties_at_1e_12": 0
+    },
+    "NKI deterministic": {
+      "n": 25,
+      "own_mean": 0.5220903056098345,
+      "own_closest": 10,
+      "ties_at_1e_12": 0
+    },
+    "Beijing": {
+      "n": 57,
+      "own_mean": 0.8460410952295528,
+      "own_closest": 24,
+      "ties_at_1e_12": 0
+    }
+  },
+  "fixed_cases": 5400,
+  "matched_penalty_cases": 1800,
+  "selections": 900,
+  "selection_ties": 0,
+  "bootstrap_draws": 10000,
+  "max_bootstrap_error": 9.71445146547012e-17,
+  "max_diagnostic_error": 4.884981308350689e-15,
+  "coral_minus_parcel": [
+    0.05366947785212686,
+    0.039131059447067296,
+    0.06389838398917702
+  ]
+}

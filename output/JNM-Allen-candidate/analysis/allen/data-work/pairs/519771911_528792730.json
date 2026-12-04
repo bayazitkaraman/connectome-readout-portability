@@ -1,0 +1,61 @@
+{
+  "mouse": 519771911,
+  "container": 528792730,
+  "status": "included",
+  "matched_cells": 38,
+  "source": {
+    "container": 528792730,
+    "session": 528972913,
+    "protocol": "three_session_B",
+    "date": "2016-07-14T18:43:50Z",
+    "donor": 519771911,
+    "external_mouse": "248894",
+    "depth": 350,
+    "genotype": "Nr5a1-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/wt",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/528972913.nwb",
+    "nwb_etag": "\"0a7a6fdf0e69e2c7a4741b5cfc40cb54-11\"",
+    "nwb_bytes": 174217067,
+    "input_cells": 50,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 1,
+    "skipped_imaging_ticks": 31,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033259999999700085,
+    "accessed_remote_bytes": 72505195
+  },
+  "repeat": {
+    "container": 528792730,
+    "session": 529693740,
+    "protocol": "three_session_A",
+    "date": "2016-07-19T17:39:21Z",
+    "donor": 519771911,
+    "external_mouse": "248894",
+    "depth": 350,
+    "genotype": "Nr5a1-Cre/wt;Camk2a-tTA/wt;Ai93(TITL-GCaMP6f)/wt",
+    "nwb_url": "https://allen-brain-observatory.s3.us-west-2.amazonaws.com/visual-coding-2p/ophys_experiment_data/529693740.nwb",
+    "nwb_etag": "\"e07e1fd834403bc630894c2d98ed0847-20\"",
+    "nwb_bytes": 325889492,
+    "input_cells": 51,
+    "movie_repeats": 10,
+    "movie_frames": 900,
+    "movie_template_shape": [
+      900,
+      304,
+      608
+    ],
+    "movie_sha256": "62bc010b591036bf94b2ea282f97da5294d0cc9d4f37c4fe386cc1058ccc3b5b",
+    "duplicate_onsets": 0,
+    "skipped_imaging_ticks": 28,
+    "worst_timestamp_discrepancy_sec": 0.0,
+    "imaging_frame_interval_sec": 0.033259999999700085,
+    "accessed_remote_bytes": 75279828
+  },
+  "npz_sha256": "af3692ea756357469527a742ef7937bcf286bcf47cce1fbc004d9a859e7fb425"
+}
